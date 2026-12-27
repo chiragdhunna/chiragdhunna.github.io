@@ -5,7 +5,8 @@ main = "workers/chat/index.js"
 compatibility_date = "2024-09-23"
 
 [vars]
-ALLOWED_ORIGINS = "https://chiragdhunna.github.io"
+# Every address that serves the site, separated by commas.
+ALLOWED_ORIGINS = "https://chiragdhunna.github.io,https://chiragdhunna-github-io.pages.dev"
 KNOWLEDGE_URL = "https://chiragdhunna.github.io/data/chat-knowledge.json"
 # Must be a model that the Workers Free plan can use.
 MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
