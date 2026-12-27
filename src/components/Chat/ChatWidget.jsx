@@ -21,6 +21,29 @@ function MessageText({ text }) {
   );
 }
 
+function ProjectLinks({ links }) {
+  if (!links?.length) return null;
+  return (
+    <ul className="chat-links" aria-label="Project links">
+      {links.map(({ name, code, demo }) => (
+        <li key={name}>
+          <span>{name}</span>
+          {code ? (
+            <a href={code} target="_blank" rel="noreferrer" aria-label={`${name} code`}>
+              Code
+            </a>
+          ) : null}
+          {demo ? (
+            <a href={demo} target="_blank" rel="noreferrer" aria-label={`${name} demo`}>
+              Demo
+            </a>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -89,9 +112,10 @@ function ChatWidget() {
                 ))}
               </div>
             ) : null}
-            {messages.map(({ role, content, error }, i) => (
+            {messages.map(({ role, content, error, links }, i) => (
               <div key={i} className={`chat-message ${role}${error ? " error" : ""}`}>
                 <MessageText text={content} />
+                <ProjectLinks links={links} />
               </div>
             ))}
             {waiting ? (

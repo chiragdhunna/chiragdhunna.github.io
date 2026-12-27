@@ -34,7 +34,9 @@ export async function askChat(messages, fetchImpl = fetch) {
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     const data = await response.json();
-    if (response.ok && data.answer) return { role: "assistant", content: data.answer };
+    if (response.ok && data.answer) {
+      return { role: "assistant", content: data.answer, links: data.links ?? [] };
+    }
     code = data.error;
   } catch {
     // Offline, timed out or not JSON: use the default message.

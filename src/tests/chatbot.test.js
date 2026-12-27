@@ -11,6 +11,7 @@ import { buildIndex, search, tokenize } from "../../workers/chat/retrieval.js";
 import worker, {
   buildSystemPrompt,
   cleanAnswer,
+  findLinks,
   markEnded,
   parseMessages,
 } from "../../workers/chat/index.js";
@@ -112,6 +113,16 @@ test("Worker: finished jobs are marked as ended, current ones are not", () => {
   assert.match(markEnded(resume, "2026-12-01"), /November 2026 \(ended\)/);
 });
 
+test("Worker: links are found for exactly the projects an answer names", () => {
+  const names = (answer) => findLinks(answer, knowledge.projects).map(({ name }) => name);
+  assert.deepStrictEqual(names("TornSave and MidrunSwap."), ["TornSave", "MidrunSwap"]);
+  assert.deepStrictEqual(names("Montra Backend is an API."), ["Montra Backend"]);
+  assert.deepStrictEqual(names("Montra Backend serves Montra"), ["Montra Backend", "Montra"]);
+  assert.deepStrictEqual(names("It is unbound, see https://github.com/x/TornSave"), []);
+  assert.strictEqual(names(knowledge.projects.map(({ name }) => name).join(", ")).length, 5);
+  assert.match(findLinks("TornSave", knowledge.projects)[0].code, /^https:\/\/github\.com\//);
+});
+
 test("Worker: cleanAnswer strips Markdown and reasoning in both result shapes", () => {
   assert.strictEqual(cleanAnswer({ response: "<think>x</think>**Hi**  \n* a" }), "Hi\n- a");
   assert.strictEqual(cleanAnswer({ choices: [{ message: { content: "Yo" } }] }), "Yo");
@@ -145,7 +156,7 @@ test("Worker: request handling end to end", async (t) => {
   let sent;
   const ok = await call({ run: async (model, input) => ((sent = input), { response: "Answer" }) });
   assert.strictEqual(ok.status, 200);
-  assert.deepStrictEqual(await ok.json(), { answer: "Answer" });
+  assert.deepStrictEqual(await ok.json(), { answer: "Answer", links: [] });
   assert.strictEqual(ok.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   assert.match(sent.messages[0].content, /- TornSave: /);
   assert.match(sent.messages.at(-1).content, /^TornSave\?\n\n\(Site note/);
@@ -191,6 +202,7 @@ test("Chat client: turns answers and failures into messages", async () => {
   assert.deepStrictEqual(await ask(async () => Response.json({ answer: "Hi" })), {
     role: "assistant",
     content: "Hi",
+    links: [],
   });
   const limited = await ask(async () => Response.json({ error: "daily_limit" }, { status: 503 }));
   assert.ok(limited.error);

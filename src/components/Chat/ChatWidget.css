@@ -136,6 +136,23 @@
   text-decoration: underline;
 }
 
+.chat-links {
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--chat-border);
+  list-style: none;
+  font-size: 13.5px;
+  white-space: normal;
+}
+.chat-links li {
+  display: flex;
+  gap: 12px;
+  padding: 2px 0;
+}
+.chat-links span {
+  flex: 1;
+}
+
 .chat-form {
   display: flex;
   gap: 8px;

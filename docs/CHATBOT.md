@@ -7,7 +7,7 @@ The "Ask about Chirag" bubble answers visitors' questions from the resume, proje
 1. `scripts/build-knowledge.mjs` runs before each build. It reads the resume PDF, `projects.json` and `certs.json` and writes `public/data/chat-knowledge.json` (generated, not committed). Phone numbers are removed.
 2. The chat Worker (`workers/chat/`) loads that file from the live site and keeps it for 5 minutes.
 3. For each question it runs a keyword search for the most relevant projects, then sends those, the resume, the certifications and a list of all project names to a Workers AI model.
-4. `src/components/Chat/` shows the answer. The bubble is hidden on `/admin`.
+4. `src/components/Chat/` shows the answer, with code and demo links for the projects it names. The Worker adds those links from the project data, not the model. The bubble is hidden on `/admin`.
 
 New content reaches the bot when the site is deployed. The Worker only needs deploying again when `workers/chat/` or `wrangler.chat.toml` changes.
 

@@ -10,6 +10,7 @@ const MAX_QUESTION = 500;
 const MAX_ANSWER = 1_500;
 const MAX_HISTORY = 6;
 const MAX_TOKENS = 500;
+const MAX_LINKS = 5;
 const KNOWLEDGE_TTL = 5 * 60 * 1000;
 
 let cached = null;
@@ -130,6 +131,30 @@ export function cleanAnswer(result) {
     .trim();
 }
 
+/**
+ * Links for the projects an answer names, in the order it names them. They come
+ * from the data because the model sometimes leaves links out.
+ */
+export function findLinks(answer, projects) {
+  let rest = answer;
+  const found = [];
+  // Longest names first, so "Montra Backend" is not also counted as "Montra".
+  const byLength = [...projects].sort((a, b) => b.name.length - a.name.length);
+  for (const { name, code, demo } of byLength) {
+    if (!name || (!code && !demo)) continue;
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = new RegExp(`(?<![\\w/-])${escaped}(?![\\w/-])`, "g");
+    const at = rest.search(pattern);
+    if (at === -1) continue;
+    rest = rest.replace(pattern, (match) => " ".repeat(match.length));
+    found.push({ at, link: { name, code, demo } });
+  }
+  return found
+    .sort((a, b) => a.at - b.at)
+    .slice(0, MAX_LINKS)
+    .map(({ link }) => link);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
@@ -186,7 +211,7 @@ export default {
         }),
       );
       if (!answer) throw new Error("The model returned an empty answer");
-      return reply(200, { answer });
+      return reply(200, { answer, links: findLinks(answer, knowledge.projects) });
     } catch (error) {
       console.error("Chat failed:", error);
       // Workers AI error 3036: the free daily allocation is used up.
