@@ -9,11 +9,12 @@ function AboutCard() {
         <blockquote className="blockquote mb-0">
           <p style={{ textAlign: "left" }}>
             Hi Everyone, I am <span className="purple">Chirag Dhunna </span>
-            from <span className="purple"> Bangalore, India.</span>
+            from <span className="purple"> Pune, India.</span>
             <br />
-            I am currently employed as a software developer at BlueMango Labs.
+            I am a software engineer working on full-stack development, cloud and
+            applied AI, most recently at Tata Consultancy Services (TCS).
             <br />
-            I have completed Integrated B.Tech in Computer Science at RGPV
+            I have a Bachelor of Engineering in Computer Science from RGPV
             University.
             <br />
             <br />

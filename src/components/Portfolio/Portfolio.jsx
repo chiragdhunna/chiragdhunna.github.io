@@ -467,14 +467,14 @@ function Portfolio() {
                   I'm <span>CHIRAG DHUNNA</span>
                 </h1>
                 <p className="hero-subtitle">
-                  Full-Stack Software Engineer with 1+ years of experience
+                  Full-Stack Software Engineer with 2+ years of experience
                   building scalable cloud, mobile, and web products. I turn
                   complex requirements into reliable systems across AWS, Azure,
                   React, Spring Boot, Flutter, and AI-powered workflows.
                 </p>
                 <div className="hero-meta" aria-label="Career highlights">
                   <span className="tag">Full-Stack Software Engineer</span>
-                  <span className="tag">TCS</span>
+                  <span className="tag">Previously at TCS</span>
                   <span className="tag">Pune, India</span>
                   <span className="tag">RGPV CSE · 8.7/10</span>
                 </div>
@@ -567,11 +567,11 @@ function Portfolio() {
               Know Who I Am
             </h2>
             <p className="section-lead" data-reveal>
-              Here's the short version: I am a full-stack software engineer at
-              TCS with experience across AWS, Azure, React, Spring Boot,
-              Flutter, and AI-integrated systems. I care about clean delivery,
-              measurable results, and shipping work that scales without
-              unnecessary complexity.
+              Here's the short version: I am a full-stack software engineer,
+              most recently at TCS, with experience across AWS, Azure,
+              React, Spring Boot, Flutter, and AI-integrated systems. I care
+              about clean delivery, measurable results, and shipping work
+              that scales without unnecessary complexity.
             </p>
 
             {/* Two-column grid — quote left, experience right */}
@@ -619,15 +619,15 @@ function Portfolio() {
                   <div className="exp-card">
                     <div className="exp-timeline-dot" aria-hidden="true" />
                     <div className="exp-card-content">
-                      <span className="exp-year">Present</span>
+                      <span className="exp-year">Apr 2025 – Nov 2026</span>
                       <h4 className="exp-title">
-                        Full-Stack Software Engineer
+                        Cloud &amp; AI Application Developer
                       </h4>
                       <span className="exp-company">
                         Tata Consultancy Services
                       </span>
                       <p className="exp-description">
-                        Building enterprise conversational AI solutions across
+                        Built enterprise conversational AI solutions across
                         AWS and Azure with scalable microservices architecture.
                       </p>
                     </div>
@@ -636,10 +636,8 @@ function Portfolio() {
                   <div className="exp-card">
                     <div className="exp-timeline-dot" aria-hidden="true" />
                     <div className="exp-card-content">
-                      <span className="exp-year">2023 – 2024</span>
-                      <h4 className="exp-title">
-                        Software Development Engineer
-                      </h4>
+                      <span className="exp-year">Jan 2024 – Dec 2024</span>
+                      <h4 className="exp-title">Software Engineer</h4>
                       <span className="exp-company">BlueMango Labs</span>
                       <p className="exp-description">
                         Automated Fastlane pipelines, improved LiveKit
@@ -652,7 +650,7 @@ function Portfolio() {
                   <div className="exp-card">
                     <div className="exp-timeline-dot" aria-hidden="true" />
                     <div className="exp-card-content">
-                      <span className="exp-year">Graduated</span>
+                      <span className="exp-year">Jun 2020 – May 2024</span>
                       <h4 className="exp-title">B.E. Computer Science</h4>
                       <span className="exp-company">RGPV University</span>
                       <p className="exp-description">
