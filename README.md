@@ -85,11 +85,12 @@ npm run dev
 | Command | Action |
 | :--- | :--- |
 | `npm run dev` | Starts Vite dev server over HTTPS on `https://localhost:3000` |
-| `npm test` | Runs all 35 unit and integration tests via `node --test` |
+| `npm test` | Runs all unit and integration tests via `node --test` |
 | `npm run build` | Builds production bundle into `dist/` and copies `index.html` to `404.html` |
 | `npm run preview` | Previews the production build locally |
 | `npm run deploy` | Deploys `dist/` directory to GitHub Pages via `gh-pages` |
 | `npm run deploy-worker` | Deploys the Cloudflare Edge Worker via `wrangler` |
+| `npm run deploy-chat` | Deploys the chatbot Worker (see the [Chatbot Guide](./docs/CHATBOT.md)) |
 
 ## 🏛️ System Architecture
 
@@ -218,15 +219,18 @@ chiragdhunna.github.io/
 ├── src/                           # React frontend source code
 │   ├── components/
 │   │   ├── Admin/                 # Admin CMS (dashboard, login, forms, Web Crypto auth)
+│   │   ├── Chat/                  # "Ask about Chirag" chat bubble
 │   │   ├── Certifications/        # Credentials views and certification cards
 │   │   ├── Portfolio/             # Single-page portfolio homepage (sections 01-06)
 │   │   ├── Projects/              # Projects showcase and modal cards
 │   │   ├── Resume/                # PDF reader and download controls
 │   │   └── common/                # Shared category and issuer dropdown pickers
-│   ├── tests/                     # 35 Node.js test runner suites
+│   ├── tests/                     # Node.js test runner suites
 │   ├── utils/                     # Category and issuer normalization engines
 │   └── App.jsx                    # Application router and layout controller
-└── workers/index.ts               # Cloudflare Edge Worker TypeScript source
+├── scripts/build-knowledge.mjs    # Collects resume, projects and certs for the chatbot
+├── workers/index.ts               # Cloudflare Edge Worker TypeScript source (CMS)
+└── workers/chat/                  # Chatbot Worker (retrieval + Workers AI)
 ```
 
 For component details, see the [Component Reference](./docs/COMPONENT_REFERENCE.md).
