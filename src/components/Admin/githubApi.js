@@ -4,6 +4,7 @@
  */
 
 import { getStoredToken } from "./auth";
+import { fromBase64, toBase64 } from "./base64";
 
 const GITHUB_API = "https://api.github.com/repos";
 const OWNER = "chiragdhunna";
@@ -16,14 +17,6 @@ const WORKER_URL = "https://portfolio-cms-worker.chigsdroid.workers.dev";
  */
 function isProduction() {
   return import.meta.env.PROD;
-}
-
-/**
- * Unicode-safe base64 encoder (handles emojis, accents, CJK, etc.)
- * btoa() crashes on any character outside Latin-1 — this fixes that.
- */
-function toBase64(str) {
-  return btoa(unescape(encodeURIComponent(str)));
 }
 
 /**
@@ -67,9 +60,7 @@ async function getFileFromGitHub(path) {
       throw new Error("Worker get response is missing content");
     }
 
-    // GitHub base64 includes newlines — strip them before decoding
-    const cleaned = data.content.replace(/\s/g, "");
-    const parsed = JSON.parse(atob(cleaned));
+    const parsed = JSON.parse(fromBase64(data.content));
 
     return { content: parsed, sha: data.sha };
   }
@@ -100,9 +91,7 @@ async function getFileFromGitHub(path) {
   }
 
   const data = await response.json();
-  // Strip whitespace/newlines from GitHub's base64 before decoding
-  const cleaned = data.content.replace(/\s/g, "");
-  const parsed = JSON.parse(atob(cleaned));
+  const parsed = JSON.parse(fromBase64(data.content));
 
   return { content: parsed, sha: data.sha };
 }
