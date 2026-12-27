@@ -81,7 +81,7 @@ function Projects() {
         ).length;
 
   return (
-    <Container fluid className="project-section" style={{ minHeight: "100vh" }}>
+    <Container fluid className="project-section" style={{ minHeight: "calc(100vh / var(--page-zoom))" }}>
       <Particle />
       <Container>
         <h1 className="project-heading">
@@ -153,7 +153,8 @@ function Projects() {
           ) : filteredProjects.length > 0 ? (
             filteredProjects.map((project, index) => (
               <Col
-                md={4}
+                md={6}
+                lg={4}
                 className="project-card"
                 key={project.id || project.slug || `${project.name}-${index}`}
                 style={{ animationDelay: `${index * 60}ms` }}

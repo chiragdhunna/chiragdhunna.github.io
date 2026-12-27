@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Container, Row } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Particle from "../Particle";
@@ -12,8 +12,12 @@ pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsVersi
 
 // Resume PDF (stored in the repo's `public/` folder)
 
+const MAX_PAGE_WIDTH = 1040;
+
 function ResumeNew() {
-  const [width, setWidth] = useState(1200);
+  const containerRef = useRef(null);
+  const [width, setWidth] = useState(0);
+  const [pixelRatio, setPixelRatio] = useState(1);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [pdfData, setPdfData] = useState(null);
@@ -23,7 +27,14 @@ function ResumeNew() {
   const pdf = "/resume/Chirag_Dhunna.pdf";
 
   useEffect(() => {
-    const handleResize = () => setWidth(window.innerWidth);
+    const handleResize = () => {
+      setWidth(Math.min(containerRef.current.clientWidth, MAX_PAGE_WIDTH));
+      // Large screens zoom the page, so draw the PDF with more pixels there.
+      const zoom = getComputedStyle(document.documentElement).getPropertyValue(
+        "--page-zoom",
+      );
+      setPixelRatio((window.devicePixelRatio || 1) * (parseFloat(zoom) || 1));
+    };
     window.addEventListener("resize", handleResize);
     handleResize(); // Set initial width
 
@@ -118,6 +129,7 @@ function ResumeNew() {
         </Row>
 
         <Row className="resume">
+          <div ref={containerRef} className="w-100" />
           {error ? (
             <div className="text-danger text-center mt-4">{error}</div>
           ) : (
@@ -158,10 +170,11 @@ function ResumeNew() {
                     <div className="text-center mt-4">Loading PDF...</div>
                   }
                 >
-                  {isLoading ? null : (
+                  {isLoading || !width ? null : (
                     <Page
                       pageNumber={1}
-                      scale={width > 786 ? 1.7 : 0.6}
+                      width={width}
+                      devicePixelRatio={pixelRatio}
                       renderAnnotationLayer={false}
                       renderTextLayer={false}
                     />

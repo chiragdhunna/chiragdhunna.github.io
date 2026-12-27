@@ -25,13 +25,16 @@ export function toHistory(messages) {
 }
 
 export async function askChat(messages, fetchImpl = fetch) {
+  // Not AbortSignal.timeout(): older TVs and iPhones do not have it.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let code;
   try {
     const response = await fetchImpl(CHAT_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: toHistory(messages) }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: controller.signal,
     });
     const data = await response.json();
     if (response.ok && data.answer) {
@@ -40,6 +43,8 @@ export async function askChat(messages, fetchImpl = fetch) {
     code = data.error;
   } catch {
     // Offline, timed out or not JSON: use the default message.
+  } finally {
+    clearTimeout(timer);
   }
   return { role: "assistant", content: ERROR_TEXT[code] ?? DEFAULT_ERROR, error: true };
 }

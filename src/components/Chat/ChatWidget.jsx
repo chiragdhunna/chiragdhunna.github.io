@@ -52,20 +52,24 @@ function ChatWidget() {
   const inputRef = useRef(null);
   const toggleRef = useRef(null);
   const logRef = useRef(null);
+  const wasOpenRef = useRef(false);
 
+  // Runs after rendering: on phones the bubble is hidden while the chat is open,
+  // so it cannot take the focus back any earlier.
   useEffect(() => {
     if (open) inputRef.current?.focus();
+    else if (wasOpenRef.current) toggleRef.current?.focus();
+    wasOpenRef.current = open;
   }, [open]);
 
   useEffect(() => {
-    const log = logRef.current;
-    if (log) log.scrollTop = log.scrollHeight;
+    // Show the latest question at the top, so long answers start in view.
+    const questions = logRef.current?.querySelectorAll(".chat-message.user");
+    const latest = questions?.[questions.length - 1];
+    if (latest) logRef.current.scrollTop = latest.offsetTop - 12;
   }, [messages, waiting, open]);
 
-  const close = () => {
-    setOpen(false);
-    toggleRef.current?.focus();
-  };
+  const close = () => setOpen(false);
 
   const ask = async (text) => {
     const question = text.trim();
@@ -82,7 +86,7 @@ function ChatWidget() {
   };
 
   return (
-    <div className="chat-widget">
+    <div className={`chat-widget${open ? " is-open" : ""}`}>
       {open ? (
         <section
           id="chat-panel"
@@ -150,7 +154,7 @@ function ChatWidget() {
         type="button"
         ref={toggleRef}
         className="chat-toggle"
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={open ? "chat-panel" : undefined}
         aria-label={open ? "Close chat" : "Ask about Chirag"}

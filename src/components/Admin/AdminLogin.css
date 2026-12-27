@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--page-zoom, 1));
   background: #0a0d12;
   font-family: "Syne", sans-serif;
   position: relative;
@@ -94,7 +94,7 @@
   align-items: center;
   gap: 6px;
   font-family: "Space Mono", monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #58a6ff;
@@ -135,7 +135,7 @@
 
 .admin-login-subtitle {
   font-family: "Space Mono", monospace;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: #484f58;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -154,7 +154,7 @@
 .admin-form-group label {
   display: block;
   font-family: "Space Mono", monospace;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -195,8 +195,11 @@
 
 .admin-eye-btn {
   position: absolute;
-  right: 0.75rem;
+  right: 0.25rem;
   top: 50%;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
   transform: translateY(-50%);
   background: none;
   border: none;
@@ -315,7 +318,7 @@
 
 .admin-divider-text {
   font-family: "Space Mono", monospace;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   color: #30363d;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -356,7 +359,7 @@
 
 .admin-login-footer span {
   font-family: "Space Mono", monospace;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   color: #30363d;
   letter-spacing: 0.06em;
   text-transform: uppercase;

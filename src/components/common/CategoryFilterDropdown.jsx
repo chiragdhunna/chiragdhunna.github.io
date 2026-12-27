@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./CategoryFilterDropdown.css";
 
 function CategoryFilterDropdown({
@@ -16,6 +16,7 @@ function CategoryFilterDropdown({
   const rootRef = useRef(null);
   const buttonRef = useRef(null);
   const itemRefs = useRef([]);
+  const menuRef = useRef(null);
   const matchesCategory = (left, right) =>
     left?.trim().toLowerCase() === right?.trim().toLowerCase();
 
@@ -28,6 +29,23 @@ function CategoryFilterDropdown({
     ],
     [categories],
   );
+
+  // The button can be anywhere in the bar, so nudge the menu back on screen.
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    const keepOnScreen = () => {
+      const menu = menuRef.current;
+      menu.style.transform = "";
+      const { left, right } = menu.getBoundingClientRect();
+      const margin = 8;
+      const overflow = right - (document.documentElement.clientWidth - margin);
+      const shift = left < margin ? margin - left : -Math.max(0, overflow);
+      if (shift) menu.style.transform = `translateX(${shift}px)`;
+    };
+    keepOnScreen();
+    window.addEventListener("resize", keepOnScreen);
+    return () => window.removeEventListener("resize", keepOnScreen);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -129,6 +147,7 @@ function CategoryFilterDropdown({
 
       {open && (
         <div
+          ref={menuRef}
           className="filter-dropdown__menu"
           role="menu"
           aria-label={label === "Filter" ? `${label} categories` : `${label} options`}

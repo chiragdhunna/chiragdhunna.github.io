@@ -18,6 +18,7 @@ import ChatWidget from "./components/Chat/ChatWidget";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./responsive.css";
 
 const AdminApp = React.lazy(() => import("./components/Admin/AdminApp"));
 const Portfolio = React.lazy(() => import("./components/Portfolio/Portfolio"));

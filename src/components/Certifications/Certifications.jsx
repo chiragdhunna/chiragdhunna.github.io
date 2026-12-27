@@ -83,7 +83,7 @@ function Certifications() {
       normalizeIssuer(selectedIssuer).toLowerCase() === "all");
 
   return (
-    <Container fluid className="project-section" style={{ minHeight: "100vh" }}>
+    <Container fluid className="project-section" style={{ minHeight: "calc(100vh / var(--page-zoom))" }}>
       <Particle />
       <Container>
         <h1 className="project-heading">
@@ -162,7 +162,7 @@ function Certifications() {
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
           {filteredCerts.length > 0 ? (
             filteredCerts.map((cert, index) => (
-              <Col md={4} className="project-card" key={cert.id || index}>
+              <Col md={6} lg={4} className="project-card" key={cert.id || index}>
                 <CertCard
                   imgPath={cert.imageUrl}
                   title={cert.name}
