@@ -1,51 +1,41 @@
 import React from "react";
 import { Col, Row } from "react-bootstrap";
-import { CgCPlusPlus } from "react-icons/cg";
 import {
-  DiJavascript1,
-  DiReact,
-  DiNodejs,
-  DiMongodb,
   DiJava,
 } from "react-icons/di";
 import {
-  SiFirebase,
-  SiNextdotjs,
-  SiMysql,
+  SiCsharp,
+  SiFastapi,
+  SiNumpy,
+  SiPostgresql,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiRedis,
+  SiSpringboot,
 } from "react-icons/si";
+
+const ITEMS = [
+  { name: "Python", Icon: SiPython },
+  { name: "PyTorch", Icon: SiPytorch },
+  { name: "NumPy", Icon: SiNumpy },
+  { name: "FastAPI", Icon: SiFastapi },
+  { name: "Java", Icon: DiJava },
+  { name: "Spring Boot", Icon: SiSpringboot },
+  { name: "C#", Icon: SiCsharp },
+  { name: "PostgreSQL", Icon: SiPostgresql },
+  { name: "Redis", Icon: SiRedis },
+  { name: "React", Icon: SiReact },
+];
 
 function Techstack() {
   return (
     <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-      <Col xs={4} md={2} className="tech-icons">
-        <CgCPlusPlus />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJavascript1 />
-      </Col>
-     
-      <Col xs={4} md={2} className="tech-icons">
-        <DiNodejs />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiReact />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiMongodb />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiNextdotjs />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiFirebase />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiMysql />
-      </Col>
-
-      <Col xs={4} md={2} className="tech-icons">
-        <DiJava />
-      </Col>
+      {ITEMS.map(({ name, Icon }) => (
+        <Col xs={4} md={2} className="tech-icons" key={name} title={name}>
+          <Icon role="img" aria-label={name} />
+        </Col>
+      ))}
     </Row>
   );
 }

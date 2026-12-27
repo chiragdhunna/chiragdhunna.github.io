@@ -16,6 +16,7 @@ const MAX_DESCRIPTION = 700;
 
 // Facts that are on the site but not in the resume or the JSON data.
 export const PROFILE = [
+  "Professional focus: AI and cloud engineering.",
   "Hobbies: playing games, performing stand-up comedy, travelling and exploring.",
   "Email: chiragdhunna2468@gmail.com",
   "GitHub: https://github.com/chiragdhunna",

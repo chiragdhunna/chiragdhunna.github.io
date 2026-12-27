@@ -11,8 +11,8 @@ function AboutCard() {
             Hi Everyone, I am <span className="purple">Chirag Dhunna </span>
             from <span className="purple"> Pune, India.</span>
             <br />
-            I am a software engineer working on full-stack development, cloud and
-            applied AI, most recently at Tata Consultancy Services (TCS).
+            I am an AI and cloud engineer building LLM workflows, AI agents and
+            cloud-native backends, most recently at Tata Consultancy Services (TCS).
             <br />
             I have a Bachelor of Engineering in Computer Science from RGPV
             University.
