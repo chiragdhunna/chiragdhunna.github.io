@@ -1,5 +1,177 @@
 [
   {
+    "id": "provenfix",
+    "slug": "provenfix",
+    "name": "ProvenFix",
+    "description": "An AI agent that repairs broken services and then acts like a customer to prove they really recovered. On 20 injected faults with a free local model, false \"fixed\" claims fell from 4 to 0 and real recoveries rose from 12 to 17.",
+    "categories": [
+      "AI",
+      "Agentic AI",
+      "Backend",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/provenfix.jpg",
+    "ghLink": "https://github.com/chiragdhunna/provenfix",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "shopnest",
+    "slug": "shopnest",
+    "name": "ShopNest",
+    "description": "An online store with a support assistant in English, Hindi and Hinglish that can start a refund but never issue one by itself. Java and PostgreSQL enforce every limit, and one separate worker holds the only key that can send money. Payments are simulated.",
+    "categories": [
+      "Full Stack",
+      "Web",
+      "Backend",
+      "AI"
+    ],
+    "imageUrl": "/assets/projects/shopnest.jpg",
+    "ghLink": "https://github.com/chiragdhunna/shopnest",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "pakka-voice",
+    "slug": "pakka-voice",
+    "name": "Pakka Voice",
+    "description": "A Hinglish voice agent for bookings that reads every detail back before it acts. In 1,000 simulated calls with 10% of words misheard, wrong bookings fell from 630 to 0, while 181 calls ended without a booking.",
+    "categories": [
+      "AI",
+      "Voice AI",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/pakka-voice.jpg",
+    "ghLink": "https://github.com/chiragdhunna/pakka-voice",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "askbeforesql",
+    "slug": "askbeforesql",
+    "name": "AskBeforeSQL",
+    "description": "A data agent that asks one short question when yours has two meanings, instead of guessing and returning a confident wrong number. It gave the intended answer to 20 of 20 vague questions, against 7 when guessing.",
+    "categories": [
+      "AI",
+      "Agentic AI",
+      "Backend",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/askbeforesql.jpg",
+    "ghLink": "https://github.com/chiragdhunna/askbeforesql",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "redfirst",
+    "slug": "redfirst",
+    "name": "RedFirst",
+    "description": "Checks AI-written pull requests by running the old and new code, then writes a pytest test that proves each bug. It caught 13 of 15 bugs in its test set with no false alarms, and runs as a GitHub Action.",
+    "categories": [
+      "AI",
+      "Testing",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/redfirst.jpg",
+    "ghLink": "https://github.com/chiragdhunna/redfirst",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "mcp-provehole",
+    "slug": "mcp-provehole",
+    "name": "MCP ProveHole",
+    "description": "Tests whether security alerts about MCP servers are real by planting random canaries and trying harmless probes. On 18 lab servers, precision rose from 56% to 100% and 9 of 10 real holes were confirmed.",
+    "categories": [
+      "AI",
+      "Security",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/mcp-provehole.jpg",
+    "ghLink": "https://github.com/chiragdhunna/mcp-provehole",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "trace2test",
+    "slug": "trace2test",
+    "name": "Trace2Test",
+    "description": "Turns a failed AI agent run into a pytest test that replays the recorded tool results, with no network and no tokens. It diagnosed 12 of 14 planted bugs, and all 12 generated tests failed on the broken agent.",
+    "categories": [
+      "AI",
+      "Agentic AI",
+      "Testing",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/trace2test.jpg",
+    "ghLink": "https://github.com/chiragdhunna/trace2test",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "itc-guard",
+    "slug": "itc-guard",
+    "name": "ITC Guard",
+    "description": "Compares a purchase register with GSTR-2B, explains every input tax credit difference in rupees and suggests what to do. It found all 1,408 planted problems in ten synthetic months with no needless reviews.",
+    "categories": [
+      "Backend",
+      "Automation",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/itc-guard.jpg",
+    "ghLink": "https://github.com/chiragdhunna/itc-guard",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "doubtfield",
+    "slug": "doubtfield",
+    "name": "DoubtField",
+    "description": "Extracts invoice fields and sends the most doubtful ones to a person first. Reviewing 20% of the fields in 60 synthetic invoices caught 60 of 86 errors, against 21 when trusting the model's own confidence.",
+    "categories": [
+      "AI",
+      "LLM",
+      "Machine Learning",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/doubtfield.jpg",
+    "ghLink": "https://github.com/chiragdhunna/doubtfield",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "revokecheck",
+    "slug": "revokecheck",
+    "name": "RevokeCheck",
+    "description": "Tests how long a RAG system keeps quoting a document after someone loses access to it, through old indexes, caches or chat memory. It found leaks in 6 of the 8 example designs in the repo.",
+    "categories": [
+      "AI",
+      "RAG",
+      "Security",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/revokecheck.jpg",
+    "ghLink": "https://github.com/chiragdhunna/revokecheck",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
+    "id": "spendgate",
+    "slug": "spendgate",
+    "name": "SpendGate",
+    "description": "Sits between AI agents and the model and reserves the most a call could cost before sending it, so the budget holds under parallel load. In the same test, a simple check-then-spend approach went 6 times over.",
+    "categories": [
+      "AI",
+      "LLM",
+      "Backend",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/spendgate.jpg",
+    "ghLink": "https://github.com/chiragdhunna/spendgate",
+    "demoLink": null,
+    "createdAt": "2026-12-27T06:36:19.000Z"
+  },
+  {
     "slug": "chat-go",
     "categories": [
       "Web",
