@@ -1,5 +1,182 @@
 [
   {
+    "id": "midrunswap",
+    "slug": "midrunswap",
+    "name": "MidrunSwap",
+    "description": "Moves paused LangGraph agents to new code without losing or repeating actions. After a simple rename, LangGraph can resume a paused run, report success and skip the payment. Across six kinds of upgrade, 360 of 360 paused runs finished correctly, against 150 when just deploying the new code. It migrates a few runs first, checks them and can put everything back. Built with Python, LangGraph and SQLite.",
+    "categories": [
+      "AI",
+      "Agentic AI",
+      "LangGraph",
+      "MLOps",
+      "Python",
+      "SQLite"
+    ],
+    "imageUrl": "/assets/projects/midrunswap.jpg",
+    "ghLink": "https://github.com/chiragdhunna/midrunswap",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "armbleed",
+    "slug": "armbleed",
+    "name": "ArmBleed",
+    "description": "Runs fair A/B tests for language models that share one server. When version B writes longer answers, it also slows version A, so a normal test misses the damage. In a simulated server, the normal test picked the wrong winner in 20 of 20 experiments and ArmBleed's switchback design in none. It includes a router for any OpenAI-compatible server. Built with Python.",
+    "categories": [
+      "AI",
+      "LLM",
+      "MLOps",
+      "A/B Testing",
+      "Statistics",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/armbleed.jpg",
+    "ghLink": "https://github.com/chiragdhunna/armbleed",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "tornsave",
+    "slug": "tornsave",
+    "name": "TornSave",
+    "description": "Stops an ML checkpoint save at every write step and checks what the next training job would load. It reproduced an open PyTorch bug where a crash silently mixes two checkpoints, and shows which ways of saving are safe. It tests real saves with PyTorch, safetensors, NumPy and Orbax. Built with Python.",
+    "categories": [
+      "Machine Learning",
+      "MLOps",
+      "PyTorch",
+      "Testing",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/tornsave.jpg",
+    "ghLink": "https://github.com/chiragdhunna/tornsave",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "unseengate",
+    "slug": "unseengate",
+    "name": "UnseenGate",
+    "description": "Decides if a new fraud or credit model is really better when nobody knows how blocked customers would have behaved. On real credit data, the usual check promoted a harmful model in 400 of 400 runs, and UnseenGate promoted it once in 2,000 runs. It answers better, worse or can't tell, and plans safe exploration. Built with Python and NumPy.",
+    "categories": [
+      "Machine Learning",
+      "MLOps",
+      "Fintech",
+      "Statistics",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/unseengate.jpg",
+    "ghLink": "https://github.com/chiragdhunna/unseengate",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "featurequake",
+    "slug": "featurequake",
+    "name": "FeatureQuake",
+    "description": "Tests feature platforms with late events, duplicates and crashes, then shrinks each failure to its shortest story. On real Feast, incremental publishing lost data in 18 of 40 random histories, and two settings removed every anomaly in the test. It connects to other platforms through a small adapter. Built with Python and Feast.",
+    "categories": [
+      "MLOps",
+      "Machine Learning",
+      "Feature Store",
+      "Feast",
+      "Testing",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/featurequake.jpg",
+    "ghLink": "https://github.com/chiragdhunna/featurequake",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "sliceharm",
+    "slug": "sliceharm",
+    "name": "SliceHarm",
+    "description": "Finds the groups that a compressed model quietly makes worse. In a small neural network trained on public census data, accuracy fell by 2.5 points on average but by 34 for one group. It confirms each group on data the search never saw, and writes routing rules that send only those groups to the full model. Built with Python and NumPy.",
+    "categories": [
+      "Machine Learning",
+      "MLOps",
+      "Model Compression",
+      "Fairness",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/sliceharm.jpg",
+    "ghLink": "https://github.com/chiragdhunna/sliceharm",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "blamemix",
+    "slug": "blamemix",
+    "name": "BlameMix",
+    "description": "Works like git bisect for AI systems when the model, prompt and settings all changed at once. It found the planted cause in 300 of 300 simulated runs with about 12 times fewer evaluations than trying every combination. On a real local model, it traced a broken support bot to two settings that only fail together. Built with Python and Ollama.",
+    "categories": [
+      "AI",
+      "LLM",
+      "MLOps",
+      "Testing",
+      "Python",
+      "Ollama"
+    ],
+    "imageUrl": "/assets/projects/blamemix.jpg",
+    "ghLink": "https://github.com/chiragdhunna/blamemix",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "undosafe",
+    "slug": "undosafe",
+    "name": "UndoSafe",
+    "description": "Checks before a rollout if an ML system can be rolled back at every moment. It explores each step, finds data that the old version could no longer read, and suggests a safer order when there is one. Its predictions matched a small working search index in all 42 states checked. It reads plan files or Kubernetes manifests and runs as a GitHub Action. Built with Python.",
+    "categories": [
+      "MLOps",
+      "DevOps",
+      "Kubernetes",
+      "GitHub Actions",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/undosafe.jpg",
+    "ghLink": "https://github.com/chiragdhunna/undosafe",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "adapterwall",
+    "slug": "adapterwall",
+    "name": "AdapterWall",
+    "description": "Tests whether customers who share one LoRA model server can change, delay or detect each other's requests. It caught all six flaws planted in a small bundled server that runs a real transformer, and shrinks each one to a few requests. It can also test your own OpenAI-compatible server. Built with Python and NumPy.",
+    "categories": [
+      "AI",
+      "LLM",
+      "LoRA",
+      "Security",
+      "Testing",
+      "Python"
+    ],
+    "imageUrl": "/assets/projects/adapterwall.jpg",
+    "ghLink": "https://github.com/chiragdhunna/adapterwall",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
+    "id": "rerunless",
+    "slug": "rerunless",
+    "name": "RerunLess",
+    "description": "Upgrades answers stored by a language model without running every row again, and limits how many outdated ones may remain. On 2,000 real commit messages it re-ran 59% to 95% of the rows, depending on the limit, and kept to that limit in 580 of 600 runs. A stopped job continues where it left off. Built with Python, NumPy and SQLite.",
+    "categories": [
+      "AI",
+      "LLM",
+      "MLOps",
+      "Data Engineering",
+      "Statistics",
+      "Python",
+      "SQLite"
+    ],
+    "imageUrl": "/assets/projects/rerunless.jpg",
+    "ghLink": "https://github.com/chiragdhunna/rerunless",
+    "demoLink": null,
+    "createdAt": "2026-12-27T16:51:01.000Z"
+  },
+  {
     "id": "provenfix",
     "slug": "provenfix",
     "name": "ProvenFix",
