@@ -20,13 +20,16 @@
     "typewriter-effect": "^2.18.2"
   },
   "scripts": {
+    "build-knowledge": "node scripts/build-knowledge.mjs",
+    "predev": "npm run build-knowledge",
     "dev": "vite",
-    "build": "vite build && cp dist/index.html dist/404.html",
+    "build": "npm run build-knowledge && vite build && cp dist/index.html dist/404.html",
     "preview": "vite preview",
-    "test": "node --test src/components/Admin/admin.test.js src/components/Home/home.test.js src/tests/categories.test.js src/tests/cert-issuer-filter.test.js src/tests/homepage-filters.test.js src/tests/issuers.test.js src/tests/repo-comprehensive.test.js",
+    "test": "node --test src/components/Admin/admin.test.js src/components/Home/home.test.js src/tests/categories.test.js src/tests/chatbot.test.js src/tests/content-encoding.test.js src/tests/cert-issuer-filter.test.js src/tests/homepage-filters.test.js src/tests/issuers.test.js src/tests/repo-comprehensive.test.js",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
-    "deploy-worker": "wrangler deploy workers/index.ts"
+    "deploy-worker": "wrangler deploy workers/index.ts",
+    "deploy-chat": "wrangler deploy -c wrangler.chat.toml"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",

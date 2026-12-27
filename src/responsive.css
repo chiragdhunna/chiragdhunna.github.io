@@ -1,0 +1,73 @@
+/* Rules shared by every page, for the smallest and largest screens and for
+   people using a keyboard or TV remote. Loaded last, after Bootstrap. */
+
+:root {
+  --page-zoom: 1;
+}
+
+/* Large monitors and TVs: scale the whole page, or it is a small island in the
+   middle that nobody can read from a distance. Viewport units inside a zoomed
+   page grow too, so full-height elements divide by --page-zoom. */
+@media (min-width: 2200px) {
+  :root {
+    --page-zoom: 1.35;
+    zoom: 1.35;
+  }
+}
+@media (min-width: 3000px) {
+  :root {
+    --page-zoom: 1.9;
+    zoom: 1.9;
+  }
+}
+
+/* The existing styles remove focus outlines, which leaves keyboard and TV
+   remote users with no idea what is selected. */
+.App a:focus-visible,
+.App button:focus-visible,
+.App .btn:focus-visible {
+  outline: 2px solid #e3b8ff !important;
+  outline-offset: 3px !important;
+}
+
+/* Short landscape phones: let the open menu scroll. */
+@media (max-width: 767px) {
+  .navbar-collapse {
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+  }
+}
+
+/* Footer icons were 16px wide, too small to tap reliably. */
+.footer-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+.footer-icons .social-icons {
+  padding: 0 4px;
+}
+.admin-footer-link {
+  padding: 6px 4px;
+}
+
+/* Room for the chat bubble, so it never covers the last links. */
+@media (max-width: 991px) {
+  .footer {
+    padding-bottom: 88px !important;
+  }
+}
+
+/* One long word or link must not widen a card. */
+.project-card-view .card-text,
+.portfolio-page .card-description {
+  overflow-wrap: anywhere;
+}
+
+/* GitHub calendar on About: let the legend wrap on very narrow phones. */
+.react-activity-calendar footer {
+  flex-wrap: wrap;
+}

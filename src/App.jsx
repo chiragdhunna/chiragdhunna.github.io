@@ -14,9 +14,11 @@ import {
   useLocation,
 } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import ChatWidget from "./components/Chat/ChatWidget";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./responsive.css";
 
 const AdminApp = React.lazy(() => import("./components/Admin/AdminApp"));
 const Portfolio = React.lazy(() => import("./components/Portfolio/Portfolio"));
@@ -54,6 +56,7 @@ function AppLayout() {
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
       {!isAdminRoute && !isPortfolioRoute ? <Footer /> : null}
+      {!isAdminRoute ? <ChatWidget /> : null}
     </div>
   );
 }

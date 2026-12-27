@@ -34,7 +34,7 @@ function ProjectCards(props) {
       </div>
       <Card.Body>
         <Card.Title>{props.title}</Card.Title>
-        <Card.Text style={{ textAlign: "justify" }}>
+        <Card.Text style={{ textAlign: "left" }}>
           {props.description}
         </Card.Text>
         <div className="d-flex gap-2">

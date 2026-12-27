@@ -3,6 +3,9 @@
    ───────────────────────────────────────────── */
 
 .filter-bar {
+  /* Keeps the open filter menu above the cards below it. */
+  position: relative;
+  z-index: 5;
   display: flex;
   justify-content: center;
   margin: 2rem 0 0.75rem;

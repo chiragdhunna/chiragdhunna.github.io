@@ -1,0 +1,22 @@
+# Portfolio chatbot. Deploy with: npm run deploy-chat
+# Separate from wrangler.toml (the CMS Worker), which holds a GitHub token.
+name = "portfolio-chat-worker"
+main = "workers/chat/index.js"
+compatibility_date = "2024-09-23"
+
+[vars]
+# Every address that serves the site, separated by commas.
+ALLOWED_ORIGINS = "https://chiragdhunna.github.io,https://chiragdhunna-github-io.pages.dev"
+KNOWLEDGE_URL = "https://chiragdhunna.github.io/data/chat-knowledge.json"
+# Must be a model that the Workers Free plan can use.
+MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
+
+[ai]
+binding = "AI"
+
+# Per visitor (IP address), per Cloudflare location. Period must be 10 or 60.
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "4201"
+simple = { limit = 8, period = 60 }
