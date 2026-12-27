@@ -3,12 +3,15 @@
     "id": "provenfix",
     "slug": "provenfix",
     "name": "ProvenFix",
-    "description": "An AI agent that repairs broken services and then acts like a customer to prove they really recovered. On 20 injected faults with a free local model, false \"fixed\" claims fell from 4 to 0 and real recoveries rose from 12 to 17.",
+    "description": "An AI agent that repairs broken services and then acts like a customer to prove they really recovered. On 20 injected faults with a free local model, false \"fixed\" claims fell from 4 to 0 and real recoveries rose from 12 to 17. The model can only choose repairs from an approved list, and hands over to a person when it cannot prove a fix. Built with Python and Ollama.",
     "categories": [
       "AI",
       "Agentic AI",
+      "LLM",
       "Backend",
-      "Python"
+      "SRE",
+      "Python",
+      "Ollama"
     ],
     "imageUrl": "/assets/projects/provenfix.jpg",
     "ghLink": "https://github.com/chiragdhunna/provenfix",
@@ -19,12 +22,17 @@
     "id": "shopnest",
     "slug": "shopnest",
     "name": "ShopNest",
-    "description": "An online store with a support assistant in English, Hindi and Hinglish that can start a refund but never issue one by itself. Java and PostgreSQL enforce every limit, and one separate worker holds the only key that can send money. Payments are simulated.",
+    "description": "An online store with a support assistant in English, Hindi and Hinglish that can start a refund but never issue one by itself. Java and PostgreSQL enforce every limit, and one separate worker holds the only key that can send money. Payments are simulated. It also handles duplicate requests, races and lost payment replies, with staff approval for risky refunds. Built with Java, Spring Boot, PostgreSQL, React, TypeScript and FastAPI.",
     "categories": [
       "Full Stack",
       "Web",
       "Backend",
-      "AI"
+      "AI",
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "React",
+      "FastAPI"
     ],
     "imageUrl": "/assets/projects/shopnest.jpg",
     "ghLink": "https://github.com/chiragdhunna/shopnest",
@@ -35,11 +43,13 @@
     "id": "pakka-voice",
     "slug": "pakka-voice",
     "name": "Pakka Voice",
-    "description": "A Hinglish voice agent for bookings that reads every detail back before it acts. In 1,000 simulated calls with 10% of words misheard, wrong bookings fell from 630 to 0, while 181 calls ended without a booking.",
+    "description": "A Hinglish voice agent for bookings that reads every detail back before it acts. In 1,000 simulated calls with 10% of words misheard, wrong bookings fell from 630 to 0, while 181 calls ended without a booking. Speech recognition runs locally with Whisper, so audio stays on the computer. Built with Python, faster-whisper and SQLite.",
     "categories": [
       "AI",
       "Voice AI",
-      "Python"
+      "Speech Recognition",
+      "Python",
+      "SQLite"
     ],
     "imageUrl": "/assets/projects/pakka-voice.jpg",
     "ghLink": "https://github.com/chiragdhunna/pakka-voice",
@@ -50,11 +60,13 @@
     "id": "askbeforesql",
     "slug": "askbeforesql",
     "name": "AskBeforeSQL",
-    "description": "A data agent that asks one short question when yours has two meanings, instead of guessing and returning a confident wrong number. It gave the intended answer to 20 of 20 vague questions, against 7 when guessing.",
+    "description": "A data agent that asks one short question when yours has two meanings, instead of guessing and returning a confident wrong number. It gave the intended answer to 20 of 20 vague questions, against 7 when guessing. Queries are read-only, with a time limit and a row limit, and every answer shows its SQL. Built with Python and SQLite on a synthetic shop database.",
     "categories": [
       "AI",
       "Agentic AI",
       "Backend",
+      "SQL",
+      "SQLite",
       "Python"
     ],
     "imageUrl": "/assets/projects/askbeforesql.jpg",
@@ -66,10 +78,12 @@
     "id": "redfirst",
     "slug": "redfirst",
     "name": "RedFirst",
-    "description": "Checks AI-written pull requests by running the old and new code, then writes a pytest test that proves each bug. It caught 13 of 15 bugs in its test set with no false alarms, and runs as a GitHub Action.",
+    "description": "Checks AI-written pull requests by running the old and new code, then writes a pytest test that proves each bug. It caught 13 of 15 bugs in its test set with no false alarms, and runs as a GitHub Action. Each generated test passes on the old code and fails on the new code. Built with Python, pytest and Git.",
     "categories": [
       "AI",
       "Testing",
+      "Pytest",
+      "GitHub Actions",
       "Python"
     ],
     "imageUrl": "/assets/projects/redfirst.jpg",
@@ -81,9 +95,10 @@
     "id": "mcp-provehole",
     "slug": "mcp-provehole",
     "name": "MCP ProveHole",
-    "description": "Tests whether security alerts about MCP servers are real by planting random canaries and trying harmless probes. On 18 lab servers, precision rose from 56% to 100% and 9 of 10 real holes were confirmed.",
+    "description": "Tests whether security alerts about MCP servers are real by planting random canaries and trying harmless probes. On 18 lab servers, precision rose from 56% to 100% and 9 of 10 real holes were confirmed. It covers command injection, path traversal, SSRF, SQL injection and secret exposure, and reads SARIF alerts from other scanners. Built with Python.",
     "categories": [
       "AI",
+      "MCP",
       "Security",
       "Python"
     ],
@@ -96,11 +111,12 @@
     "id": "trace2test",
     "slug": "trace2test",
     "name": "Trace2Test",
-    "description": "Turns a failed AI agent run into a pytest test that replays the recorded tool results, with no network and no tokens. It diagnosed 12 of 14 planted bugs, and all 12 generated tests failed on the broken agent.",
+    "description": "Turns a failed AI agent run into a pytest test that replays the recorded tool results, with no network and no tokens. It diagnosed 12 of 14 planted bugs, and all 12 generated tests failed on the broken agent. It finds the first step that went wrong, so the test fails for the same reason as the real run. Built with Python and pytest.",
     "categories": [
       "AI",
       "Agentic AI",
       "Testing",
+      "Pytest",
       "Python"
     ],
     "imageUrl": "/assets/projects/trace2test.jpg",
@@ -112,10 +128,11 @@
     "id": "itc-guard",
     "slug": "itc-guard",
     "name": "ITC Guard",
-    "description": "Compares a purchase register with GSTR-2B, explains every input tax credit difference in rupees and suggests what to do. It found all 1,408 planted problems in ten synthetic months with no needless reviews.",
+    "description": "Compares a purchase register with GSTR-2B, explains every input tax credit difference in rupees and suggests what to do. It found all 1,408 planted problems in ten synthetic months with no needless reviews. It matches invoice numbers written in different ways and catches typing errors and duplicates. Invoices never leave the computer. Built with Python.",
     "categories": [
       "Backend",
       "Automation",
+      "Fintech",
       "Python"
     ],
     "imageUrl": "/assets/projects/itc-guard.jpg",
@@ -127,12 +144,13 @@
     "id": "doubtfield",
     "slug": "doubtfield",
     "name": "DoubtField",
-    "description": "Extracts invoice fields and sends the most doubtful ones to a person first. Reviewing 20% of the fields in 60 synthetic invoices caught 60 of 86 errors, against 21 when trusting the model's own confidence.",
+    "description": "Extracts invoice fields and sends the most doubtful ones to a person first. Reviewing 20% of the fields in 60 synthetic invoices caught 60 of 86 errors, against 21 when trusting the model's own confidence. Each value is checked against the document, a second reader and simple arithmetic, then scored with logistic regression. Built with Python and Ollama.",
     "categories": [
       "AI",
       "LLM",
       "Machine Learning",
-      "Python"
+      "Python",
+      "Ollama"
     ],
     "imageUrl": "/assets/projects/doubtfield.jpg",
     "ghLink": "https://github.com/chiragdhunna/doubtfield",
@@ -143,11 +161,12 @@
     "id": "revokecheck",
     "slug": "revokecheck",
     "name": "RevokeCheck",
-    "description": "Tests how long a RAG system keeps quoting a document after someone loses access to it, through old indexes, caches or chat memory. It found leaks in 6 of the 8 example designs in the repo.",
+    "description": "Tests how long a RAG system keeps quoting a document after someone loses access to it, through old indexes, caches or chat memory. It found leaks in 6 of the 8 example designs in the repo. A small adapter connects it to your own system, and it can fail a CI build when something leaks. Built with Python.",
     "categories": [
       "AI",
       "RAG",
       "Security",
+      "Testing",
       "Python"
     ],
     "imageUrl": "/assets/projects/revokecheck.jpg",
@@ -159,12 +178,14 @@
     "id": "spendgate",
     "slug": "spendgate",
     "name": "SpendGate",
-    "description": "Sits between AI agents and the model and reserves the most a call could cost before sending it, so the budget holds under parallel load. In the same test, a simple check-then-spend approach went 6 times over.",
+    "description": "Sits between AI agents and the model and reserves the most a call could cost before sending it, so the budget holds under parallel load. In the same test, a simple check-then-spend approach went 6 times over. It can also try a cheaper model first and measures whether that is worth it. Built with Python, SQLite and Ollama.",
     "categories": [
       "AI",
       "LLM",
       "Backend",
-      "Python"
+      "SQLite",
+      "Python",
+      "Ollama"
     ],
     "imageUrl": "/assets/projects/spendgate.jpg",
     "ghLink": "https://github.com/chiragdhunna/spendgate",
