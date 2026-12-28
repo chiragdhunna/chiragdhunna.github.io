@@ -40,7 +40,7 @@ This will open a browser to authenticate and grant permission to deploy workers.
 Create a `.env.local` file in the project root (if it doesn't exist) with:
 
 ```env
-VITE_ADMIN_PASSWORD=TestPassword123!
+VITE_ADMIN_PASSWORD=your_password_here
 VITE_GITHUB_PAT=your_github_pat_here
 ```
 
@@ -75,7 +75,7 @@ Add the admin secret and GitHub PAT to the Cloudflare Worker:
 
 ```bash
 npx wrangler secret put ADMIN_SECRET
-# Enter: TestPassword123!
+# Enter a long, random password. Never use an example from a document.
 
 npx wrangler secret put GITHUB_PAT
 # Enter: your_github_pat_here

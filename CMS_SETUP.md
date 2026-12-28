@@ -23,7 +23,7 @@ Your portfolio now has a complete **Certification Management System** with autom
 Create `.env.local` in your project root (never commit this):
 
 ```bash
-VITE_ADMIN_PASSWORD=MySecurePassword123!
+VITE_ADMIN_PASSWORD=your_password_here
 VITE_GITHUB_PAT=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
@@ -43,7 +43,7 @@ VITE_GITHUB_PAT=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 In your GitHub repo settings (Settings → Secrets and variables → Actions):
 
 ```
-ADMIN_SECRET = MySecurePassword123!
+ADMIN_SECRET = your_password_here
 ```
 
 (Same value as `VITE_ADMIN_PASSWORD`)

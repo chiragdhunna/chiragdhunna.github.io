@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { issueToken } from "./auth";
+import { clearToken, issueToken } from "./auth";
+import { checkLogin } from "./githubApi";
 import "./AdminLogin.css";
 
 function AdminLogin({ onLoginSuccess, onGoHome }) {
@@ -21,8 +22,10 @@ function AdminLogin({ onLoginSuccess, onGoHome }) {
       }
 
       await issueToken(password);
+      await checkLogin();
       onLoginSuccess();
     } catch (err) {
+      clearToken();
       setError("Login failed: " + err.message);
       setLoading(false);
     }
