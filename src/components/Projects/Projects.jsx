@@ -8,9 +8,10 @@ import { categoryMatches, getAvailableCategories } from "../../utils/categories"
 
 const CATEGORIES = [
   { label: "All", icon: "⬡" },
-  { label: "Web", icon: "🌐" },
-  { label: "Mobile", icon: "📱" },
-  { label: "Full Stack", icon: "⚡" },
+  { label: "AI", icon: "✨" },
+  { label: "LLM", icon: "💬" },
+  { label: "Agentic AI", icon: "🤖" },
+  { label: "MLOps", icon: "⚙" },
   { label: "Backend", icon: "🖥" },
 ];
 

@@ -22,47 +22,91 @@ import {
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
 
-const FILTERS = ["All", "Web", "Mobile", "Full Stack", "Backend"];
+const FILTERS = ["All", "AI", "LLM", "Agentic AI", "MLOps", "Backend"];
 
-const techFrameworks = [
-  "C++",
-  "Python",
-  "JavaScript",
-  "Java",
-  "Dart",
-  "React",
-  "Spring Boot",
-  "Node.js",
-  "Express.js",
-  "Flutter",
-];
-
-const techTools = [
-  "AWS",
-  "Azure",
-  "Git",
-  "GitHub",
-  "GitHub Actions",
-  "CI/CD",
-  "Fastlane",
-  "LiveKit",
-  "Postman",
-  "MongoDB",
-  "MySQL",
-  "PostgreSQL",
-  "Firebase",
-  "SQLite",
-  "Android Studio",
-  "Xcode",
+const techGroups = [
+  {
+    title: "AI & LLMs",
+    items: [
+      "Agentic AI",
+      "RAG",
+      "LangGraph",
+      "Tool Calling",
+      "MCP",
+      "Prompt Engineering",
+      "Structured Outputs",
+      "Embeddings",
+      "LLM Evaluation",
+      "Gemini",
+      "Ollama",
+      "OpenAI-compatible APIs",
+      "Whisper",
+    ],
+  },
+  {
+    title: "Machine Learning & MLOps",
+    items: [
+      "PyTorch",
+      "NumPy",
+      "MLOps",
+      "LoRA",
+      "A/B Testing",
+      "Drift Detection",
+      "Feature Stores",
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: [
+      "AWS",
+      "Azure",
+      "Azure Functions",
+      "CloudWatch",
+      "Docker",
+      "CI/CD",
+      "GitHub Actions",
+      "Azure DevOps",
+      "GitLab",
+    ],
+  },
+  {
+    title: "Languages",
+    items: [
+      "Python",
+      "Java",
+      "SQL",
+      "JavaScript",
+      "C#",
+      "C++",
+    ],
+  },
+  {
+    title: "Backend & Data",
+    items: [
+      "FastAPI",
+      "Spring Boot",
+      "Node.js",
+      "REST APIs",
+      "Microservices",
+      "OAuth2",
+      "Apache Kafka",
+      "PostgreSQL",
+      "SQL Server",
+      "MongoDB",
+      "Redis",
+      "Streamlit",
+      "React",
+    ],
+  },
 ];
 
 const typewriterStrings = [
-  "Full-Stack Software Engineer",
-  "AI / LLM Integrator",
-  "Flutter Developer",
-  "React + Spring Boot Builder",
-  "Cloud & CI/CD Engineer",
-  "Mobile App Developer",
+  "AI Agents & RAG Systems",
+  "LLM Workflows",
+  "Conversational AI",
+  "Cloud-Native Backends",
+  "MLOps Tools",
+  "AWS + Azure Solutions",
 ];
 
 const contributorColors = [
@@ -467,13 +511,14 @@ function Portfolio() {
                   I'm <span>CHIRAG DHUNNA</span>
                 </h1>
                 <p className="hero-subtitle">
-                  Full-Stack Software Engineer with 2+ years of experience
-                  building scalable cloud, mobile, and web products. I turn
-                  complex requirements into reliable systems across AWS, Azure,
-                  React, Spring Boot, Flutter, and AI-powered workflows.
+                  AI &amp; Cloud Engineer with 2+ years of experience building LLM
+                  workflows, AI agents and cloud-native backends. I turn complex
+                  requirements into reliable AI systems with Python, Java, AWS
+                  and Azure.
                 </p>
                 <div className="hero-meta" aria-label="Career highlights">
-                  <span className="tag">Full-Stack Software Engineer</span>
+                  <span className="tag">AI &amp; Cloud Engineer</span>
+                  <span className="tag">AWS &amp; Azure Certified</span>
                   <span className="tag">Previously at TCS</span>
                   <span className="tag">Pune, India</span>
                   <span className="tag">RGPV CSE · 8.7/10</span>
@@ -482,9 +527,7 @@ function Portfolio() {
                   <span className="accent">I build:</span>
                   <span>{typewriterText}</span>
                   <span className="sr-only">
-                    Full-Stack Software Engineer, AI Application Developer,
-                    Flutter Developer, React Developer, Spring Boot Developer,
-                    Cloud Integrator
+                    AI agents and RAG systems, LLM workflows, conversational AI, cloud-native backends, MLOps tools
                   </span>
                 </div>
                 <div className="hero-actions">
@@ -567,9 +610,9 @@ function Portfolio() {
               Know Who I Am
             </h2>
             <p className="section-lead" data-reveal>
-              Here's the short version: I am a full-stack software engineer,
-              most recently at TCS, with experience across AWS, Azure,
-              React, Spring Boot, Flutter, and AI-integrated systems. I care
+              Here's the short version: I am an AI and cloud engineer, most recently
+              at TCS, building LLM workflows, AI agents and conversational AI on
+              AWS and Azure. I care
               about clean delivery, measurable results, and shipping work
               that scales without unnecessary complexity.
             </p>
@@ -592,9 +635,9 @@ function Portfolio() {
                   </div>
 
                   <p className="quote-body">
-                    I'm a full-stack engineer passionate about building scalable
-                    systems and shipping quality products. I enjoy work that
-                    blends product delivery, cloud systems, and AI workflows.
+                    I'm an AI and cloud engineer who likes making AI systems dependable:
+                    agents that can be tested, retrieval that can be trusted, and
+                    models that are safe to release.
                   </p>
 
                   <div className="quote-divider" />
@@ -627,8 +670,9 @@ function Portfolio() {
                         Tata Consultancy Services
                       </span>
                       <p className="exp-description">
-                        Built enterprise conversational AI solutions across
-                        AWS and Azure with scalable microservices architecture.
+                        Built multi-step LLM workflows, AI agent tools and an enterprise
+                        conversational AI platform on AWS and Azure, backed by Spring
+                        Boot microservices.
                       </p>
                     </div>
                   </div>
@@ -640,9 +684,9 @@ function Portfolio() {
                       <h4 className="exp-title">Software Engineer</h4>
                       <span className="exp-company">BlueMango Labs</span>
                       <p className="exp-description">
-                        Automated Fastlane pipelines, improved LiveKit
-                        reliability, shipped Flutter products to production
-                        users.
+                        Integrated REST APIs and a message broker, delivered a low-latency
+                        live-streaming pipeline on LiveKit, and automated releases
+                        with CI/CD.
                       </p>
                     </div>
                   </div>
@@ -674,32 +718,24 @@ function Portfolio() {
               Languages, frameworks, and tools
             </h2>
             <p className="section-lead" data-reveal>
-              My stack is centered on full-stack delivery, cloud systems, and
-              product engineering with a bias toward practical automation and
-              measurable outcomes.
+              My stack is centered on AI engineering: agents, retrieval and model
+              reliability, running on AWS and Azure with solid backend services
+              behind them.
             </p>
 
             <div className="stack-groups" style={{ marginTop: "30px" }}>
-              <div className="stack-group" data-reveal>
-                <h3>Languages &amp; Frameworks</h3>
-                <div className="chips">
-                  {techFrameworks.map((item) => (
-                    <span className="chip" key={item}>
-                      {item}
-                    </span>
-                  ))}
+              {techGroups.map(({ title, items }) => (
+                <div className="stack-group" data-reveal key={title}>
+                  <h3>{title}</h3>
+                  <div className="chips">
+                    {items.map((item) => (
+                      <span className="chip" key={item}>
+                        {item}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className="stack-group" data-reveal>
-                <h3>Cloud, DevOps &amp; Other Tools</h3>
-                <div className="chips">
-                  {techTools.map((item) => (
-                    <span className="chip" key={item}>
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
 
             <div className="contrib-wrap" data-reveal>
