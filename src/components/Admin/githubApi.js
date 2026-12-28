@@ -20,6 +20,26 @@ function isProduction() {
 }
 
 /**
+ * Ask the Worker whether the stored login is valid.
+ * In dev there is no Worker, and GitHub checks the local PAT instead.
+ */
+export async function checkLogin() {
+  if (!isProduction()) return;
+
+  const response = await fetch(WORKER_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${getStoredToken()}`,
+    },
+    body: JSON.stringify({ action: "verify" }),
+  });
+
+  if (response.status === 401) throw new Error("Wrong password");
+  if (!response.ok) throw new Error("Could not check the password. Try again.");
+}
+
+/**
  * Fetch a JSON file from GitHub.
  * In prod: Uses the Cloudflare Worker so the browser never needs repo access.
  * In dev: Uses the direct GitHub API with the local PAT.

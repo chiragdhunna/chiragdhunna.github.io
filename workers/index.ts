@@ -2,6 +2,8 @@
  * Cloudflare Worker for Portfolio CMS
  */
 
+import { isAllowedPath, isAuthorized } from "./auth.js";
+
 interface Env {
   ADMIN_SECRET: string;
   GITHUB_PAT: string;
@@ -234,8 +236,36 @@ export default {
       );
     }
 
+    const refuse = (status: number, error: string) =>
+      new Response(JSON.stringify({ success: false, error }), {
+        status,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+
+    // CORS only restricts browsers, so every action needs a valid login.
+    if (
+      !(await isAuthorized(
+        request.headers.get("Authorization"),
+        env.ADMIN_SECRET,
+      ))
+    ) {
+      return refuse(401, "Wrong password or expired session");
+    }
+
     try {
-      const body = await request.json();
+      const body: any = await request.json();
+
+      // Lets the login page check the password.
+      if (body.action === "verify") {
+        return new Response(JSON.stringify({ success: true }), {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (body.path !== undefined && !isAllowedPath(body.path)) {
+        return refuse(403, "Path not allowed");
+      }
 
       console.log("Incoming request body keys:", Object.keys(body));
 
