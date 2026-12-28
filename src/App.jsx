@@ -15,6 +15,7 @@ import {
 } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import ChatWidget from "./components/Chat/ChatWidget";
+import "./theme.css";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";

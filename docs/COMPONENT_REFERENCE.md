@@ -42,7 +42,7 @@ chiragdhunna.github.io/
 │   │   ├── Footer.jsx            # Legacy layout footer
 │   │   ├── Home/                 # Legacy multi-page home view
 │   │   ├── Navbar.jsx            # Navigation bar for legacy routes
-│   │   ├── Particle.jsx          # Particle starfield background canvas
+│   │   ├── Vice/                 # Sunset highway scene, intro and "Mission passed" screen
 │   │   ├── Portfolio/            # Modern single-page portfolio homepage
 │   │   │   ├── Portfolio.jsx     # Comprehensive single-page portfolio (Sections 01-06)
 │   │   │   └── Portfolio.css     # Portfolio styles, responsive grid, animations

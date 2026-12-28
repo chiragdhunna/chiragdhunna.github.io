@@ -1,30 +1,16 @@
 .portfolio-page {
-  --bg: #0c0a14;
-  --bg-card: #13111f;
-  --bg-line: #1e1a2e;
-  --accent: #9b5de5;
-  --accent-2: #f72585;
-  --accent-3: #00f5d4;
-  --text-1: #f0ece8;
-  --text-2: #9b97a8;
-  --text-3: #4e4a5e;
-  --border: rgba(155, 93, 229, 0.18);
-  --glow: 0 0 32px rgba(155, 93, 229, 0.25);
+  --bg-card: var(--surface);
+  --bg-line: var(--line);
+  --accent-3: var(--accent-2);
+  --text-1: var(--ink);
+  --text-2: var(--muted);
+  --text-3: var(--faint);
+  --border: rgba(var(--ink-rgb), 0.13);
+  --glow: 0 0 32px rgba(var(--accent-rgb), 0.25);
   --container: 1200px;
   position: relative;
   min-height: calc(100vh / var(--page-zoom));
-  background:
-    radial-gradient(
-      circle at 50% 10%,
-      rgba(155, 93, 229, 0.18),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 80% 0%,
-      rgba(247, 37, 133, 0.08),
-      transparent 22%
-    ),
-    linear-gradient(180deg, #09070f 0%, #0c0a14 50%, #0a0811 100%);
+  background: var(--bg);
   color: var(--text-1);
   font-family: "Space Grotesk", sans-serif;
   text-align: left;
@@ -55,7 +41,7 @@
   top: -48px;
   z-index: 1000;
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   padding: 12px 16px;
   border-radius: 8px;
   transition: top 0.2s ease;
@@ -84,50 +70,9 @@
   gap: 20px;
   min-height: 72px;
   padding: 0 24px;
-  background: rgba(12, 10, 20, 0.85);
+  background: rgba(var(--bg-rgb), 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-}
-
-.portfolio-page .nav-dots {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  justify-content: center;
-}
-
-.portfolio-page .dot {
-  position: relative;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--text-3);
-  box-shadow: 0 0 0 4px transparent;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-/* The dots are 6px wide; this makes the clickable area bigger. */
-.portfolio-page .dot::before {
-  content: "";
-  position: absolute;
-  top: -14px;
-  right: -7px;
-  bottom: -14px;
-  left: -7px;
-}
-.portfolio-page .dot:hover,
-.portfolio-page .dot:focus-visible {
-  transform: scale(1.4);
-  background: var(--text-1);
-  box-shadow: 0 0 0 4px rgba(155, 93, 229, 0.14);
-  outline: none;
-}
-.portfolio-page .dot.active {
-  background: var(--accent);
-  box-shadow: 0 0 0 5px rgba(155, 93, 229, 0.16);
 }
 
 .portfolio-page .btn-hire,
@@ -156,7 +101,7 @@
 .portfolio-page .btn-hire:hover,
 .portfolio-page .btn-hire:focus-visible {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   box-shadow: var(--glow);
   outline: none;
 }
@@ -219,45 +164,10 @@
   place-items: center;
   padding-top: 80px;
   padding-bottom: 88px;
-  background-image: radial-gradient(
-    circle,
-    var(--bg-line) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
   overflow: hidden;
 }
 
-.portfolio-page #tsparticles {
-  position: fixed !important;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-.portfolio-page .hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      circle at 50% 42%,
-      rgba(155, 93, 229, 0.18),
-      transparent 18%
-    ),
-    radial-gradient(
-      circle at 52% 45%,
-      rgba(247, 37, 133, 0.08),
-      transparent 32%
-    );
-  pointer-events: none;
-}
-
 .portfolio-page .hero-inner {
-  position: relative;
-  z-index: 1;
   width: 100%;
 }
 
@@ -311,8 +221,7 @@
   line-height: 1.7;
 }
 
-.portfolio-page .hero-meta,
-.portfolio-page .hero-badges {
+.portfolio-page .hero-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -321,7 +230,7 @@
   margin-top: 18px;
 }
 .portfolio-page .hero-meta .tag {
-  background: rgba(19, 17, 31, 0.75);
+  background: rgba(var(--surface-rgb), 0.75);
 }
 
 .portfolio-page .hero-type {
@@ -376,9 +285,9 @@
   gap: 10px;
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 10px;
+  border-radius: 4px;
   border: 1px solid var(--border);
-  background: rgba(19, 17, 31, 0.88);
+  background: rgba(var(--surface-rgb), 0.88);
   color: var(--text-1);
   font-family: "JetBrains Mono", monospace;
   font-size: 13px;
@@ -393,13 +302,9 @@
 }
 
 .portfolio-page .btn-primary {
-  border-color: rgba(155, 93, 229, 0.5);
-  color: white;
-  background: linear-gradient(
-    135deg,
-    rgba(155, 93, 229, 0.95),
-    rgba(247, 37, 133, 0.85)
-  );
+  border-color: rgba(var(--accent-rgb), 0.5);
+  color: var(--on-accent);
+  background: var(--accent);
 }
 .portfolio-page .btn-primary:hover,
 .portfolio-page .btn-primary:focus-visible {
@@ -419,84 +324,28 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 4px;
   border: 1px solid var(--border);
-  background: rgba(19, 17, 31, 0.9);
+  background: rgba(var(--surface-rgb), 0.9);
   color: var(--text-2);
   font-size: 1.05rem;
 }
 .portfolio-page .social-btn:hover,
 .portfolio-page .social-btn:focus-visible {
   transform: translateY(-2px);
-  color: white;
+  color: var(--accent);
   border-color: var(--accent);
   box-shadow: var(--glow);
   outline: none;
 }
 
-.portfolio-page .hero-card,
 .portfolio-page .quote-card,
 .portfolio-page .contrib-wrap,
 .portfolio-page .contact-row,
 .portfolio-page .project-card,
 .portfolio-page .cert-card {
   border: 1px solid var(--border);
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.24);
-}
-
-.portfolio-page .hero-card {
-  position: relative;
-  padding: 26px;
-  border-radius: 24px;
-  background: linear-gradient(
-    180deg,
-    rgba(19, 17, 31, 0.96),
-    rgba(19, 17, 31, 0.82)
-  );
-  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.35);
-}
-.portfolio-page .hero-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(155, 93, 229, 0.45),
-    rgba(0, 245, 212, 0.18),
-    rgba(247, 37, 133, 0.22)
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.portfolio-page .hero-avatar-wrap {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1 / 1.08;
-  border-radius: 24px;
-  background:
-    radial-gradient(
-      circle at 50% 35%,
-      rgba(155, 93, 229, 0.18),
-      transparent 30%
-    ),
-    rgba(15, 13, 24, 0.95);
-  border: 1px solid var(--border);
-  box-shadow:
-    0 0 0 1px rgba(155, 93, 229, 0.06),
-    0 30px 100px rgba(0, 0, 0, 0.3);
-  overflow: hidden;
-}
-.portfolio-page .hero-avatar-wrap img {
-  width: min(100%, 360px);
-  height: auto;
-  filter: drop-shadow(0 0 32px rgba(155, 93, 229, 0.2));
+  box-shadow: 0 20px 70px rgba(var(--shadow-rgb), 0.24);
 }
 
 .portfolio-page .tag,
@@ -519,10 +368,6 @@
   letter-spacing: 0.02em;
 }
 
-.portfolio-page .hero-badges {
-  margin-top: 18px;
-}
-
 /* ─────────────────────────────────────────────
    ABOUT — redesigned two-column layout
 ───────────────────────────────────────────── */
@@ -538,7 +383,7 @@
 
 /* ── Quote / Bio card (left column) ── */
 .portfolio-page .quote-card {
-  border-radius: 20px;
+  border-radius: 4px;
   background: var(--bg-card);
   border-left: 3px solid var(--accent);
   overflow: hidden;
@@ -562,16 +407,12 @@
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
-  background: linear-gradient(
-    135deg,
-    rgba(155, 93, 229, 0.85),
-    rgba(247, 37, 133, 0.6)
-  );
+  border-radius: 4px;
+  background: var(--accent);
   font-family: "JetBrains Mono", monospace;
   font-size: 1rem;
   font-weight: 700;
-  color: white;
+  color: var(--on-accent);
   flex-shrink: 0;
   letter-spacing: 0.04em;
 }
@@ -643,7 +484,7 @@
   font-style: italic;
   font-size: 0.9rem;
   line-height: 1.6;
-  border-top: 1px solid rgba(247, 37, 133, 0.15);
+  border-top: 1px solid rgba(var(--accent-2-rgb), 0.15);
   padding-top: 16px;
 }
 
@@ -657,7 +498,7 @@
   flex-direction: column;
   gap: 0; /* cards share the timeline line */
   padding-left: 20px; /* space for the timeline */
-  border-left: 2px solid rgba(155, 93, 229, 0.22);
+  border-left: 2px solid rgba(var(--accent-rgb), 0.22);
 }
 
 /* Each card */
@@ -681,7 +522,7 @@
   border-radius: 50%;
   background: var(--accent);
   border: 2px solid var(--bg);
-  box-shadow: 0 0 0 3px rgba(155, 93, 229, 0.2);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
   transition:
     box-shadow 0.25s ease,
     background 0.25s ease;
@@ -689,14 +530,14 @@
 
 .portfolio-page .exp-card:hover .exp-timeline-dot {
   background: var(--accent-3);
-  box-shadow: 0 0 0 5px rgba(0, 245, 212, 0.18);
+  box-shadow: 0 0 0 5px rgba(var(--accent-2-rgb), 0.18);
 }
 
 /* Card content box */
 .portfolio-page .exp-card-content {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 4px;
   padding: 18px 20px 18px;
   transition:
     border-color 0.25s ease,
@@ -705,8 +546,8 @@
 }
 
 .portfolio-page .exp-card:hover .exp-card-content {
-  border-color: rgba(155, 93, 229, 0.45);
-  box-shadow: 0 8px 28px rgba(155, 93, 229, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 8px 28px rgba(var(--accent-rgb), 0.12);
   transform: translateX(3px);
 }
 
@@ -730,8 +571,8 @@
 
 .portfolio-page .exp-company {
   display: inline-block;
-  background: rgba(155, 93, 229, 0.1);
-  border: 1px solid rgba(155, 93, 229, 0.2);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   color: var(--accent);
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
@@ -793,7 +634,7 @@
 .portfolio-page .filter-pill:focus-visible {
   border-color: var(--accent);
   color: var(--text-1);
-  box-shadow: 0 0 16px rgba(155, 93, 229, 0.2);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.2);
   transform: scale(1.04);
   outline: none;
 }
@@ -809,8 +650,8 @@
 .portfolio-page .filter-pill.filter-pill--active {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
-  box-shadow: 0 4px 20px rgba(155, 93, 229, 0.4);
+  color: var(--on-accent);
+  box-shadow: 0 4px 20px rgba(var(--accent-rgb), 0.4);
 }
 
 /* Category Filter Dropdown — Portfolio Theming */
@@ -843,7 +684,7 @@
 .portfolio-page .filter-dropdown__toggle:focus-visible {
   border-color: var(--accent);
   color: var(--text-1);
-  box-shadow: 0 0 16px rgba(155, 93, 229, 0.2);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.2);
   transform: scale(1.04);
   outline: none;
 }
@@ -852,8 +693,8 @@
 .portfolio-page .filter-dropdown__toggle.filter-pill--active {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
-  box-shadow: 0 4px 20px rgba(155, 93, 229, 0.4);
+  color: var(--on-accent);
+  box-shadow: 0 4px 20px rgba(var(--accent-rgb), 0.4);
 }
 
 .portfolio-page .filter-dropdown__menu {
@@ -864,11 +705,11 @@
   width: min(92vw, 320px);
   max-height: 260px;
   overflow-y: auto;
-  border-radius: 14px;
+  border-radius: 4px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   box-shadow:
-    0 14px 28px rgba(0, 0, 0, 0.5),
+    0 14px 28px rgba(var(--shadow-rgb), 0.5),
     var(--glow);
   z-index: 40;
   padding: 6px;
@@ -881,7 +722,7 @@
   padding: 9px 12px;
   background: transparent;
   border: 0;
-  border-radius: 10px;
+  border-radius: 4px;
   color: var(--text-2);
   display: flex;
   align-items: center;
@@ -898,14 +739,14 @@
 
 .portfolio-page .filter-dropdown__item:hover,
 .portfolio-page .filter-dropdown__item:focus-visible {
-  background: rgba(155, 93, 229, 0.15);
+  background: rgba(var(--accent-rgb), 0.15);
   color: var(--text-1);
   outline: none;
 }
 
 .portfolio-page .filter-dropdown__item--active {
-  background: rgba(155, 93, 229, 0.28);
-  color: #fff;
+  background: rgba(var(--accent-rgb), 0.28);
+  color: var(--text-1);
   font-weight: 600;
 }
 
@@ -924,15 +765,15 @@
   height: 18px;
   padding: 0 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(var(--ink-rgb), 0.1);
   font-size: 11px;
   color: var(--text-2);
   text-align: right;
 }
 
 .portfolio-page .filter-dropdown__item--active .filter-dropdown__count {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
+  background: rgba(var(--ink-rgb), 0.2);
+  color: var(--text-1);
 }
 
 @media (max-width: 480px) {
@@ -964,7 +805,7 @@
   height: 18px;
   padding: 0 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(var(--ink-rgb), 0.1);
   font-size: 11px;
 }
 
@@ -1007,7 +848,7 @@
 .portfolio-page .project-card,
 .portfolio-page .cert-card {
   margin: 0;
-  border-radius: 18px;
+  border-radius: 4px;
   background: var(--bg-card);
   overflow: hidden;
   transition:
@@ -1036,13 +877,13 @@
 .portfolio-page .cert-image,
 .portfolio-page .empty-media {
   width: 100%;
-  background: rgba(8, 7, 14, 0.88);
+  background: rgba(var(--bg-rgb), 0.88);
 }
 
 .portfolio-page .project-image {
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.04);
 }
 
 .portfolio-page .cert-image {
@@ -1094,7 +935,7 @@
 .portfolio-page .card-tag {
   gap: 6px;
   padding: 5px 10px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--ink-rgb), 0.02);
   font-size: 11px;
 }
 
@@ -1111,9 +952,9 @@
   gap: 8px;
   min-height: 40px;
   padding: 0 14px;
-  border-radius: 10px;
+  border-radius: 4px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(var(--ink-rgb), 0.02);
   color: var(--text-1);
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
@@ -1125,26 +966,23 @@
 .portfolio-page .card-link:focus-visible {
   transform: translateY(-1px);
   border-color: var(--accent);
-  box-shadow: 0 0 18px rgba(155, 93, 229, 0.16);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.16);
   outline: none;
 }
 
 .portfolio-page .project-btn.primary,
 .portfolio-page .card-link.primary {
-  background: linear-gradient(
-    135deg,
-    rgba(155, 93, 229, 0.92),
-    rgba(247, 37, 133, 0.72)
-  );
-  border-color: rgba(155, 93, 229, 0.45);
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.45);
 }
 
 .portfolio-page .empty-state {
   padding: 28px;
-  border-radius: 18px;
+  border-radius: 4px;
   border: 1px dashed var(--border);
   color: var(--text-2);
-  background: rgba(19, 17, 31, 0.7);
+  background: rgba(var(--surface-rgb), 0.7);
 }
 
 .portfolio-page .cert-grid-wrap {
@@ -1158,9 +996,9 @@
 .portfolio-page .contrib-wrap {
   margin-top: 34px;
   padding: 22px;
-  border-radius: 20px;
+  border-radius: 4px;
   border: 1px solid var(--border);
-  background: rgba(19, 17, 31, 0.72);
+  background: rgba(var(--surface-rgb), 0.72);
 }
 
 .portfolio-page .contrib-head {
@@ -1194,21 +1032,20 @@
   aspect-ratio: 1;
   min-width: 10px;
   border-radius: 2px;
-  outline: 1px solid rgba(255, 255, 255, 0.03);
+  outline: 1px solid rgba(var(--ink-rgb), 0.03);
 }
 
 /* ── CONTACT ── */
 .portfolio-page .contact-section {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 42%),
+    linear-gradient(135deg, rgba(var(--ink-rgb), 0.03), transparent 42%),
     repeating-linear-gradient(
       135deg,
-      rgba(255, 255, 255, 0.025) 0,
-      rgba(255, 255, 255, 0.025) 1px,
+      rgba(var(--ink-rgb), 0.025) 0,
+      rgba(var(--ink-rgb), 0.025) 1px,
       transparent 1px,
       transparent 16px
-    ),
-    rgba(10, 8, 17, 0.98);
+    );
 }
 
 .portfolio-page .contact-copy {
@@ -1228,9 +1065,9 @@
   gap: 18px;
   width: 100%;
   padding: 16px 18px;
-  border-radius: 16px;
+  border-radius: 4px;
   border: 1px solid var(--border);
-  background: rgba(19, 17, 31, 0.8);
+  background: rgba(var(--surface-rgb), 0.8);
   text-align: left;
 }
 
@@ -1263,7 +1100,7 @@
 .portfolio-page .portfolio-footer {
   padding: 28px 24px 36px;
   border-top: 1px solid var(--border);
-  background: rgba(8, 7, 14, 0.85);
+  background: rgba(var(--bg-rgb), 0.85);
 }
 
 .portfolio-page .footer-inner {
@@ -1278,7 +1115,7 @@
 }
 
 .portfolio-page .admin-footer-link {
-  opacity: 0.15;
+  opacity: 0.4;
   transition:
     opacity 0.2s ease,
     color 0.2s ease;
@@ -1309,32 +1146,9 @@
     grid-template-columns: 1fr;
   }
 
-  .portfolio-page .hero-card {
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
   /* About: stack on tablet too */
   .portfolio-page .about-grid {
     grid-template-columns: 1fr;
-  }
-
-  /* experience goes back to full scroll container */
-  .portfolio-page .exp-scroll-container {
-    max-height: 520px;
-    overflow-y: auto;
-    padding-right: 6px;
-  }
-
-  .portfolio-page .exp-scroll-container::-webkit-scrollbar {
-    width: 5px;
-  }
-  .portfolio-page .exp-scroll-container::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .portfolio-page .exp-scroll-container::-webkit-scrollbar-thumb {
-    background: rgba(155, 93, 229, 0.3);
-    border-radius: 4px;
   }
 
   .portfolio-page .cert-grid-wrap {
@@ -1345,9 +1159,6 @@
 @media (max-width: 767px) {
   .portfolio-page .nav {
     padding: 0 16px;
-  }
-  .portfolio-page .nav-dots {
-    display: none;
   }
   .portfolio-page .container {
     padding: 0 16px;
@@ -1386,10 +1197,6 @@
   }
   .portfolio-page .quote-card-inner {
     padding: 20px;
-  }
-  .portfolio-page .exp-scroll-container {
-    max-height: none;
-    overflow-y: visible;
   }
   .portfolio-page .exp-card-content {
     padding: 14px 16px;
@@ -1481,15 +1288,608 @@
     scroll-behavior: auto !important;
   }
 
-  .portfolio-page #tsparticles {
-    display: none;
-  }
-
   .portfolio-page [data-reveal],
   .portfolio-page .project-card,
   .portfolio-page .cert-card,
   .portfolio-page .reveal {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ── VICE: scene, type and HUD ── */
+.portfolio-page main,
+.portfolio-page .portfolio-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-page .nav {
+  background: linear-gradient(rgba(var(--bg-rgb), 0.82), rgba(var(--bg-rgb), 0.5));
+}
+.portfolio-page .nav-brand {
+  color: var(--accent);
+  font-family: "Yellowtail", cursive;
+  font-size: 30px;
+  line-height: 1;
+}
+.portfolio-page .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+/* Wanted level: one star per section */
+.portfolio-page .nav-stars {
+  display: flex;
+}
+.portfolio-page .star {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  color: rgba(var(--ink-rgb), 0.38);
+  font-size: 22px;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+.portfolio-page .star:hover {
+  color: var(--ink);
+  transform: scale(1.15);
+}
+.portfolio-page .star.is-lit {
+  color: var(--accent-2);
+}
+.portfolio-page .is-wanted .star {
+  animation: wanted 1.4s ease-in-out infinite;
+}
+@keyframes wanted {
+  50% {
+    color: var(--accent);
+    transform: scale(1.12);
+  }
+}
+
+.portfolio-page .hero-name,
+.portfolio-page .section-heading {
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+.portfolio-page .section-heading {
+  width: fit-content;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  line-height: 1.12;
+  background: var(--headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero: the road is on the right, so the text side gets a soft backing. */
+.portfolio-page section.hero:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  width: 72%;
+  height: auto;
+  margin: 0;
+  background: linear-gradient(90deg, rgba(var(--bg-rgb), 0.86), rgba(var(--bg-rgb), 0.6) 55%, transparent);
+  -webkit-mask-image: linear-gradient(#000 82%, transparent);
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+.portfolio-page .hero {
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+.portfolio-page .hero-subtitle,
+.portfolio-page .hero-type {
+  color: var(--ink);
+}
+.portfolio-page .hero-name {
+  font-size: clamp(4.2rem, 11.5vw, 10rem);
+  line-height: 1;
+}
+.portfolio-page .hero-name > span {
+  display: block;
+  color: var(--ink);
+}
+.portfolio-page .hero-name .letter {
+  display: inline-block;
+  color: inherit;
+}
+.portfolio-page .hero-name > span + span .letter {
+  background: var(--headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Letters pull up one after another, like cars at a light. */
+.portfolio-page .hero-copy[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+.portfolio-page .letter,
+.portfolio-page .hero-rest,
+.portfolio-page .hero-road {
+  opacity: 0;
+}
+.portfolio-page.is-live .letter {
+  animation: letter-arrive 0.55s cubic-bezier(0.15, 1.15, 0.4, 1) both;
+  animation-delay: calc(1.25s + var(--i) * 0.045s);
+}
+.portfolio-page.is-live .hero-rest {
+  animation: hero-rest 0.7s ease-out 1.85s both;
+}
+/* Opacity only: a transform here would change what the button is placed by. */
+.portfolio-page.is-live .hero-road {
+  animation: hero-road 0.7s ease-out 1.85s both;
+}
+@keyframes hero-road {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes letter-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-0.9em) skewX(24deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-rest {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.portfolio-page .btn-primary {
+  border-color: transparent;
+  background-image: var(--headline) !important;
+}
+
+.portfolio-page .hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  margin: 26px 0 0;
+}
+.portfolio-page .hero-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.portfolio-page .hero-stats dt {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.portfolio-page .hero-stats dd {
+  margin: 0;
+  color: var(--accent-2);
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.portfolio-page .hero-road {
+  display: grid;
+  justify-items: center;
+  align-self: stretch;
+}
+.portfolio-page .nitro {
+  position: absolute;
+  /* Just under the car, at the bottom of the first screen. Measured from the
+     hero, because the text beside it may be shorter or taller. */
+  top: calc(100vh / var(--page-zoom) - 132px);
+  padding: 10px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(var(--bg-rgb), 0.78);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.portfolio-page .nitro:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.portfolio-page .nitro:active {
+  transform: scale(0.95);
+}
+
+/* Sunset along the top edge of a card under the cursor */
+.portfolio-page .project-card,
+.portfolio-page .cert-card {
+  position: relative;
+}
+.portfolio-page .project-card::before,
+.portfolio-page .cert-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.75, 0, 0.15, 1);
+}
+.portfolio-page .project-card:hover::before,
+.portfolio-page .cert-card:hover::before,
+.portfolio-page .project-card:focus-within::before,
+.portfolio-page .cert-card:focus-within::before {
+  transform: scaleX(1);
+}
+.portfolio-page .project-image {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.portfolio-page .project-card:hover .project-image {
+  transform: scale(1.05);
+}
+.portfolio-page .project-card .card-body {
+  position: relative;
+  background: var(--bg-card);
+}
+
+.portfolio-page .contact-list {
+  max-width: 720px;
+}
+.portfolio-page .contact-row {
+  background: rgba(var(--surface-rgb), 0.92);
+}
+
+@media (max-width: 1024px) {
+  /* Name on top, then open road, then the rest. */
+  .portfolio-page .hero {
+    place-items: start center;
+    padding-top: 20px;
+  }
+  .portfolio-page .hero-copy {
+    display: contents;
+  }
+  .portfolio-page .hero-grid {
+    gap: 0;
+  }
+  .portfolio-page .hero-road {
+    position: relative;
+    order: 1;
+    height: 47vh;
+  }
+  .portfolio-page .nitro {
+    top: auto;
+    bottom: 0;
+  }
+  .portfolio-page .hero-rest {
+    order: 2;
+    padding-top: 26px;
+  }
+  .portfolio-page section.hero:first-child::before {
+    top: calc(47vh + 150px);
+    width: 100%;
+    background: linear-gradient(transparent, rgba(var(--bg-rgb), 0.9) 90px);
+  }
+  .portfolio-page .hero-name {
+    text-shadow: 0 2px 24px rgba(var(--bg-rgb), 0.55);
+  }
+  /* Solid, because the sunset is right behind it here. */
+  .portfolio-page .hero-name > span + span .letter {
+    background: none;
+    color: var(--ink);
+  }
+}
+@media (max-width: 767px) {
+  .portfolio-page .hero-name {
+    font-size: clamp(3.4rem, 21vw, 6.5rem);
+  }
+  .portfolio-page .nav {
+    gap: 8px;
+  }
+  .portfolio-page .star {
+    width: 23px;
+    font-size: 17px;
+  }
+  .portfolio-page .btn-hire {
+    padding: 8px 12px;
+  }
+  .portfolio-page .nav-actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 400px) {
+  .portfolio-page .nav-brand {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-page .letter,
+  .portfolio-page .hero-rest,
+  .portfolio-page .hero-road {
+    opacity: 1;
+    animation: none !important;
+  }
+  .portfolio-page .is-wanted .star {
+    animation: none !important;
+  }
+}
+
+/* ── THE DRIVE: what happens on the way down ── */
+
+/* Open road between two sections */
+.portfolio-page .drive {
+  height: calc(95vh / var(--page-zoom));
+}
+.portfolio-page section::before {
+  display: none;
+}
+
+/* Everything below starts as plain "opacity: 0" and only moves once revealed:
+   an element moved off screen would never count as visible. */
+.portfolio-page [data-reveal] {
+  transform: none;
+}
+
+/* Headings brake into place. */
+.portfolio-page .section-heading.revealed {
+  animation: brake-in 0.95s cubic-bezier(0.12, 0.9, 0.25, 1) backwards;
+}
+@keyframes brake-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-70vw) skewX(-28deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translateX(16px) skewX(9deg);
+  }
+  82% {
+    transform: translateX(-5px) skewX(-3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.portfolio-page .section-lead.revealed,
+.portfolio-page .contrib-wrap.revealed {
+  animation: hero-rest 0.7s ease-out 0.2s backwards;
+}
+
+/* Cards come up the road from the horizon. */
+.portfolio-page .project-card.revealed {
+  animation: from-horizon 0.85s cubic-bezier(0.16, 0.9, 0.3, 1) backwards;
+}
+@keyframes from-horizon {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, -140px, -1500px) rotateX(38deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0);
+  }
+}
+.portfolio-page .project-card:nth-child(3n + 2).revealed,
+.portfolio-page .cert-card:nth-child(3n + 2).revealed {
+  animation-delay: 0.1s;
+}
+.portfolio-page .project-card:nth-child(3n).revealed,
+.portfolio-page .cert-card:nth-child(3n).revealed {
+  animation-delay: 0.2s;
+}
+
+/* Certificates turn round like trophies, with a glint. */
+.portfolio-page .cert-card.revealed {
+  animation: trophy-turn 0.95s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+@keyframes trophy-turn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-105deg) scale(0.8);
+  }
+  to {
+    transform: perspective(1000px) rotateY(0) scale(1);
+  }
+}
+.portfolio-page .cert-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 236, 214, 0.5), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.portfolio-page .cert-card.revealed::after,
+.portfolio-page .cert-card:hover::after {
+  animation: glint 0.9s ease-out 0.55s;
+}
+.portfolio-page .cert-card:hover::after {
+  animation-name: glint-again;
+  animation-delay: 0s;
+}
+@keyframes glint {
+  from {
+    opacity: 1;
+    transform: translateX(-110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(260%);
+  }
+}
+@keyframes glint-again {
+  from {
+    opacity: 1;
+    transform: translateX(-110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(260%);
+  }
+}
+
+/* Skills pop up like pickups. */
+.portfolio-page .stack-group.revealed .chip {
+  animation: pickup 0.45s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+  animation-delay: calc(var(--i) * 0.045s);
+}
+@keyframes pickup {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.3) rotate(-14deg);
+  }
+}
+/* The city lights up, week by week. */
+.portfolio-page .contrib-wrap.revealed .contrib-cell {
+  animation: light-up 0.4s ease-out backwards;
+  animation-delay: calc(0.35s + var(--i) * 0.022s);
+}
+@keyframes light-up {
+  from {
+    opacity: 0.1;
+    transform: scale(0.3);
+  }
+  60% {
+    filter: brightness(1.8);
+  }
+}
+
+/* About: the bio card drifts in; a car drives down the timeline. */
+.portfolio-page .quote-card.revealed {
+  animation: drift-in 0.9s cubic-bezier(0.14, 0.9, 0.3, 1) backwards;
+}
+@keyframes drift-in {
+  from {
+    opacity: 0;
+    transform: translateX(-160px) rotate(-7deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(8px) rotate(1.2deg);
+  }
+}
+.portfolio-page .exp-scroll-container {
+  position: relative;
+  padding-left: 26px;
+  border-left: 0;
+}
+.portfolio-page .lane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -12px;
+  width: 24px;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(
+        rgba(var(--ink-rgb), 0.55) 0 12px,
+        transparent 12px 26px
+      )
+      center / 2px 100% no-repeat,
+    var(--line);
+}
+.portfolio-page .lane-car {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 20px;
+  height: 40px;
+  fill: var(--accent);
+  filter: drop-shadow(0 -6px 8px rgba(var(--accent-rgb), 0.7));
+}
+.portfolio-page .lane-car path {
+  fill: var(--bg);
+}
+.portfolio-page .exp-timeline-dot {
+  display: none;
+}
+.portfolio-page .experience-section.revealed .exp-card {
+  animation: from-right 0.7s cubic-bezier(0.14, 0.9, 0.3, 1) backwards;
+}
+.portfolio-page .experience-section.revealed .exp-card:nth-of-type(2) {
+  animation-delay: 0.15s;
+}
+.portfolio-page .experience-section.revealed .exp-card:nth-of-type(3) {
+  animation-delay: 0.3s;
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(120px) skewX(-8deg);
+  }
+}
+
+/* Contact: links swerve in, on a backing that keeps the chase visible. */
+.portfolio-page .contact-list.revealed .contact-row {
+  animation: drift-in 0.7s cubic-bezier(0.14, 0.9, 0.3, 1) backwards;
+}
+.portfolio-page .contact-list.revealed .contact-row:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.portfolio-page .contact-list.revealed .contact-row:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.portfolio-page .contact-list.revealed .contact-row:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.portfolio-page .contact-list.revealed .contact-row:nth-child(5) {
+  animation-delay: 0.32s;
+}
+@media (min-width: 1025px) {
+  .portfolio-page .contact-section {
+    background: linear-gradient(90deg, rgba(var(--bg-rgb), 0.88) 25%, rgba(var(--bg-rgb), 0.55) 48%, transparent 68%);
+    -webkit-mask-image: linear-gradient(transparent, #000 90px);
+    mask-image: linear-gradient(transparent, #000 90px);
+  }
+  .portfolio-page .contact-list {
+    max-width: 560px;
+  }
+  .portfolio-page .contact-copy {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolio-page .drive {
+    height: 80vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-page .drive {
+    height: 0;
+  }
+  .portfolio-page .revealed,
+  .portfolio-page .revealed * {
+    animation: none !important;
   }
 }

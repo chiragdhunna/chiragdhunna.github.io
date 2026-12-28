@@ -24,7 +24,7 @@ function Footer() {
               <a
                 href="https://github.com/chiragdhunna"
                 aria-label="GitHub"
-                style={{ color: "white" }}
+                style={{ color: "var(--ink)" }}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -35,7 +35,7 @@ function Footer() {
               <a
                 href="https://x.com/ChiragDhunna"
                 aria-label="X (Twitter)"
-                style={{ color: "white" }}
+                style={{ color: "var(--ink)" }}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -46,7 +46,7 @@ function Footer() {
               <a
                 href="https://www.linkedin.com/in/chiragdhunna/"
                 aria-label="LinkedIn"
-                style={{ color: "white" }}
+                style={{ color: "var(--ink)" }}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -57,7 +57,7 @@ function Footer() {
               <a
                 href="https://www.instagram.com/chiragdhunna/"
                 aria-label="Instagram"
-                style={{ color: "white" }}
+                style={{ color: "var(--ink)" }}
                 target="_blank"
                 rel="noopener noreferrer"
               >

@@ -1,0 +1,35 @@
+/* The gradient shows until the scene draws, and stays if there is no WebGL. */
+.vice-scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#0d0718 0%, #4a1766 30%, #c92f74 50%, #ff8a4c 58%, #2a0f3d 59%, #0d0718 100%);
+  pointer-events: none;
+}
+:root[data-theme="light"] .vice-scene {
+  background: linear-gradient(#8fb0e0 0%, #ef9db8 32%, #ffc79a 56%, #e8b5a6 58%, #fff1e6 100%);
+}
+.vice-scene.is-static {
+  opacity: 0.3;
+}
+/* Nothing to drive through, so no gaps between the sections either. */
+.vice-scene.is-static ~ main .drive {
+  height: 0;
+}
+
+/* Inner pages draw the scene inside a section, so it goes behind the text. */
+.about-section,
+.project-section,
+.resume-section,
+.home-section {
+  isolation: isolate;
+}
+.about-section > .vice-scene,
+.project-section > .vice-scene,
+.resume-section > .vice-scene,
+.home-section .vice-scene {
+  z-index: -1;
+}

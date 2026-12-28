@@ -1,0 +1,62 @@
+.mission {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: grid;
+  align-items: center;
+  pointer-events: none;
+}
+.mission-band {
+  padding: 28px 16px 32px;
+  background: linear-gradient(
+    90deg,
+    rgba(13, 7, 24, 0.75),
+    rgba(13, 7, 24, 0.97) 22%,
+    rgba(13, 7, 24, 0.97) 78%,
+    rgba(13, 7, 24, 0.75)
+  );
+  color: #fff3ea;
+  text-align: center;
+  animation: mission-band 3.6s ease both;
+}
+.mission-band p {
+  margin: 0;
+}
+.mission-title {
+  color: #ffb45e;
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.mission-note {
+  font-size: 1.15rem;
+}
+.mission-reward {
+  margin-top: 6px !important;
+  color: #ff6fae;
+  font-family: "Yellowtail", cursive;
+  font-size: 1.9rem;
+}
+@keyframes mission-band {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  9%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mission-band {
+    animation: none;
+  }
+}

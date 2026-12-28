@@ -32,7 +32,7 @@ function AboutCard() {
             </li>
           </ul>
 
-          <p style={{ color: "rgb(155 126 172)" }}>
+          <p style={{ color: "var(--muted)" }}>
             "Do the thing which everyone thinks is not possible"{" "}
           </p>
           <footer className="blockquote-footer">Chirag</footer>

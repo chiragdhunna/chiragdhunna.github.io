@@ -1,0 +1,51 @@
+.hud-road {
+  position: fixed;
+  top: 72px;
+  right: 0;
+  left: 0;
+  z-index: 51;
+  height: 0;
+  pointer-events: none;
+}
+.hud-car {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 44px;
+  height: 16px;
+  fill: var(--accent);
+  overflow: visible;
+}
+.hud-car circle {
+  fill: var(--ink);
+}
+.hud-car .hud-car-glass {
+  fill: var(--bg);
+}
+
+.hud-speed {
+  position: fixed;
+  right: 92px;
+  bottom: 22px;
+  z-index: 40;
+  padding: 4px 16px 6px;
+  border-radius: 8px;
+  background: rgba(var(--bg-rgb), 0.82);
+  color: var(--ink);
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.hud-speed.is-moving {
+  opacity: 1;
+}
+.hud-speed span {
+  display: inline-block;
+  min-width: 2.1ch;
+  color: var(--accent-2);
+  font-family: "Anton", "Arial Narrow", sans-serif;
+  font-size: 2.1rem;
+  line-height: 1.2;
+  text-align: right;
+}

@@ -1,0 +1,51 @@
+/* Colours for both themes. The theme is set on <html data-theme="...">. */
+:root {
+  --bg: #0d0718;
+  --bg-rgb: 13, 7, 24;
+  --surface: #180e2b;
+  --surface-rgb: 24, 14, 43;
+  --line: #34204f;
+  --ink: #fff3ea;
+  --ink-rgb: 255, 243, 234;
+  --muted: #c9b8d8;
+  --faint: #a08fb4;
+  --accent: #ff5ba3;
+  --accent-rgb: 255, 91, 163;
+  --accent-2: #ffb45e;
+  --accent-2-rgb: 255, 180, 94;
+  --on-accent: #1d0620;
+  --shadow-rgb: 0, 0, 0;
+  --focus: #7ff0e4;
+  --headline: linear-gradient(170deg, #ffb45e 15%, #ff5ba3 85%);
+  --heat-0: #25163d;
+  --heat-1: #5c1e6b;
+  --heat-2: #a82c7c;
+  --heat-3: #ff5ba3;
+  --heat-4: #ffb45e;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #fff1e6;
+  --bg-rgb: 255, 241, 230;
+  --surface: #fffaf5;
+  --surface-rgb: 255, 250, 245;
+  --line: #f1d5c6;
+  --ink: #2a1038;
+  --ink-rgb: 42, 16, 56;
+  --muted: #5d4369;
+  --faint: #6d5678;
+  --accent: #b81560;
+  --accent-rgb: 184, 21, 96;
+  --accent-2: #9c4300;
+  --accent-2-rgb: 156, 67, 0;
+  --on-accent: #ffffff;
+  --shadow-rgb: 120, 50, 70;
+  --focus: #2a1038;
+  --headline: linear-gradient(170deg, #cf1a62 15%, #5b1470 85%);
+  --heat-0: #f6ddd0;
+  --heat-1: #f9b7a0;
+  --heat-2: #ee7f93;
+  --heat-3: #c92f74;
+  --heat-4: #5b1470;
+  color-scheme: light;
+}

@@ -1,8 +1,8 @@
 .chat-widget {
-  --chat-accent: #9b5de5;
-  --chat-border: rgba(155, 93, 229, 0.35);
-  --chat-text: #f0ece8;
-  --chat-muted: #aaa6b8;
+  --chat-accent: var(--accent);
+  --chat-border: rgba(var(--ink-rgb), 0.2);
+  --chat-text: var(--ink);
+  --chat-muted: var(--muted);
   position: fixed;
   right: 20px;
   bottom: 20px;
@@ -34,13 +34,13 @@
   margin-left: auto;
   border: 0;
   border-radius: 50%;
-  background: #7e3fd0;
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 26px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 24px rgba(var(--shadow-rgb), 0.45);
 }
 .chat-widget .chat-toggle:hover {
-  background: #8f4fe0;
+  background: var(--accent-2);
 }
 
 .chat-panel {
@@ -51,10 +51,10 @@
   height: min(540px, calc(100dvh / var(--page-zoom) - 116px));
   margin-bottom: 12px;
   overflow: hidden;
-  background: #13111f;
+  background: var(--surface);
   border: 1px solid var(--chat-border);
   border-radius: 14px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 48px rgba(var(--shadow-rgb), 0.55);
 }
 
 .chat-header {
@@ -110,7 +110,7 @@
   text-align: left;
 }
 .chat-empty button:hover {
-  background: rgba(155, 93, 229, 0.14);
+  background: rgba(var(--accent-rgb), 0.14);
 }
 
 .chat-message {
@@ -123,11 +123,12 @@
 }
 .chat-message.user {
   align-self: flex-end;
-  background: #5f2ba3;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .chat-message.assistant {
   align-self: flex-start;
-  background: #221d35;
+  background: var(--line);
 }
 .chat-message.error {
   border: 1px solid #c9718f;
@@ -136,7 +137,7 @@
   color: var(--chat-muted);
 }
 .chat-message a {
-  color: #cda9f7;
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -167,7 +168,7 @@
   flex: 1;
   min-width: 0;
   padding: 9px 12px;
-  background: #0c0a14;
+  background: var(--bg);
   border: 1px solid var(--chat-border);
   border-radius: 8px;
   /* 16px stops iOS from zooming in on focus. */
@@ -180,7 +181,8 @@
   display: grid;
   place-items: center;
   width: 44px;
-  background: #7e3fd0;
+  background: var(--accent);
+  color: var(--on-accent);
   border: 0;
   border-radius: 8px;
   font-size: 18px;

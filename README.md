@@ -49,7 +49,7 @@ A modern, responsive personal developer portfolio engineered for speed and visua
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend Core** | React 18.2, Vite 6.2, React Router 6.2, React-Bootstrap 5.1 / 2.2, Tabler Icons, React Icons |
-| **Visuals & Effects** | `react-tsparticles`, `typewriter-effect`, `react-parallax-tilt`, `react-github-calendar` |
+| **Visuals & Effects** | WebGL sunset highway scene (`src/components/Vice`), `typewriter-effect`, `react-parallax-tilt`, `react-github-calendar` |
 | **Documents & Media** | `react-pdf`, `pdfjs-dist`, `@react-pdf/renderer`, HTML5 Canvas Image Resizer |
 | **CMS & Edge** | Cloudflare Workers (TypeScript, Wrangler 3.80), Web Crypto API (`crypto.subtle` HMAC-SHA256) |
 | **CI/CD & Hosting** | GitHub Actions (Node 20 runner), GitHub Pages (`gh-pages` branch) |

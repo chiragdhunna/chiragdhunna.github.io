@@ -2,7 +2,7 @@ import "./Projects.css";
 import React, { useState, useEffect } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
-import Particle from "../Particle";
+import ViceScene from "../Vice/ViceScene";
 import CategoryFilterDropdown from "../common/CategoryFilterDropdown";
 import { categoryMatches, getAvailableCategories } from "../../utils/categories";
 
@@ -83,12 +83,12 @@ function Projects() {
 
   return (
     <Container fluid className="project-section" style={{ minHeight: "calc(100vh / var(--page-zoom))" }}>
-      <Particle />
+      <ViceScene />
       <Container>
         <h1 className="project-heading">
           My Recent <strong className="purple">Works </strong>
         </h1>
-        <p style={{ color: "white" }}>
+        <p style={{ color: "var(--ink)" }}>
           Here are a few projects I've worked on recently.
         </p>
 
@@ -148,7 +148,7 @@ function Projects() {
           }
         >
           {loading ? (
-            <p style={{ color: "white", textAlign: "center" }}>
+            <p style={{ color: "var(--ink)", textAlign: "center" }}>
               Loading projects...
             </p>
           ) : filteredProjects.length > 0 ? (
@@ -171,7 +171,7 @@ function Projects() {
               </Col>
             ))
           ) : (
-            <p style={{ color: "white", textAlign: "center" }}>
+            <p style={{ color: "var(--ink)", textAlign: "center" }}>
               No projects available
             </p>
           )}

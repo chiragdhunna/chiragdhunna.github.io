@@ -1,5 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import Particle from "../Particle";
+import ViceScene, { NITRO_EVENT } from "../Vice/ViceScene";
+import ScrollHud from "../Vice/ScrollHud";
+import { ROUTE } from "../Vice/route";
+import Intro from "../Vice/Intro";
+import MissionPassed, { passMission } from "../Vice/MissionPassed";
+import ThemeToggle from "../Theme/ThemeToggle";
 import "./Portfolio.css";
 import CategoryFilterDropdown from "../common/CategoryFilterDropdown";
 import {
@@ -18,6 +23,7 @@ import {
 import {
   AiFillGithub,
   AiFillInstagram,
+  AiFillStar,
   AiOutlineTwitter,
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
@@ -110,11 +116,20 @@ const typewriterStrings = [
 ];
 
 const contributorColors = [
-  "var(--text-3)",
-  "#6b21a8",
-  "#7e22ce",
-  "#9b5de5",
-  "#c084fc",
+  "var(--heat-0)",
+  "var(--heat-1)",
+  "var(--heat-2)",
+  "var(--heat-3)",
+  "var(--heat-4)",
+];
+
+const NAME = ["Chirag", "Dhunna"];
+
+const STATS = [
+  ["10,000+", "concurrent users"],
+  ["99.9%", "uptime systems"],
+  ["50%", "faster releases"],
+  ["1,000+", "live viewers"],
 ];
 
 const FALLBACK_PROJECTS = [
@@ -234,6 +249,18 @@ function Portfolio() {
   const [activeSection, setActiveSection] = useState("hero");
   const [contributions, setContributions] = useState([]);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [live, setLive] = useState(false);
+
+  // Start the opening once the loading screen is gone, so nobody misses it.
+  useEffect(() => {
+    const check = () => {
+      if (document.getElementById("preloader")) return;
+      window.clearInterval(timer);
+      setLive(true);
+    };
+    const timer = window.setInterval(check, 60);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -339,24 +366,20 @@ function Portfolio() {
     if (!root) return undefined;
 
     const sections = Array.from(root.querySelectorAll("section[id]"));
-
-    if (prefersReducedMotion) {
-      setActiveSection(sections[0]?.id || "hero");
-      return undefined;
-    }
-
+    // The section crossing the middle of the screen is the active one,
+    // however tall it is.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.5 },
+      { rootMargin: "-50% 0px -49% 0px" },
     );
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [prefersReducedMotion]);
+  }, []);
 
   useEffect(() => {
     const root = pageRef.current;
@@ -469,138 +492,180 @@ function Portfolio() {
     }
   };
 
+  const wantedLevel = ROUTE.findIndex(({ id }) => id === activeSection);
+
   return (
-    <div className="portfolio-page" ref={pageRef}>
+    <div className={`portfolio-page ${live ? "is-live" : ""}`} ref={pageRef}>
+      <ViceScene />
+      <Intro play={live} />
+      <MissionPassed />
+      <ScrollHud />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
       <nav className="nav" aria-label="Main navigation">
-        <div className="nav-dots" aria-label="Section navigation">
-          {[
-            ["hero", "Hero section"],
-            ["about", "About section"],
-            ["stack", "Tech stack section"],
-            ["projects", "Projects section"],
-            ["certs", "Certifications section"],
-            ["contact", "Contact section"],
-          ].map(([sectionId, label]) => (
+        <a
+          href="#hero"
+          className="nav-brand"
+          aria-label="Back to top"
+          onClick={(event) => scrollToSection(event, "hero")}
+        >
+          CD
+        </a>
+        <div
+          className={`nav-stars ${activeSection === "contact" ? "is-wanted" : ""}`}
+          aria-label="Section navigation"
+        >
+          {ROUTE.map(({ id, label }, index) => (
             <a
-              key={sectionId}
-              href={`#${sectionId}`}
-              className={`dot ${activeSection === sectionId ? "active" : ""}`}
+              key={id}
+              href={`#${id}`}
+              className={`star ${index <= wantedLevel ? "is-lit" : ""}`}
               aria-label={label}
-              onClick={(event) => scrollToSection(event, sectionId)}
-            />
+              aria-current={activeSection === id ? "true" : undefined}
+              onClick={(event) => scrollToSection(event, id)}
+            >
+              <AiFillStar aria-hidden />
+            </a>
           ))}
         </div>
-        <a href="mailto:chiragdhunna2468@gmail.com" className="btn-hire">
-          Hire Me ↗
-        </a>
+        <div className="nav-actions">
+          <ThemeToggle />
+          <a href="mailto:chiragdhunna2468@gmail.com" className="btn-hire">
+            Hire Me ↗
+          </a>
+        </div>
       </nav>
 
       <main id="main-content">
         {/* ── HERO ── */}
         <section id="hero" className="hero" aria-labelledby="hero-heading">
-          <Particle />
           <div className="container hero-inner">
             <div className="hero-grid">
               <div className="hero-copy" data-reveal>
-                <p className="eyebrow">Hi There 👋</p>
-                <h1 id="hero-heading" className="hero-name">
-                  I'm <span>CHIRAG DHUNNA</span>
+                <h1
+                  id="hero-heading"
+                  className="hero-name"
+                  aria-label={NAME.join(" ")}
+                >
+                  {NAME.map((word, row) => (
+                    <span key={word} aria-hidden="true">
+                      {word.split("").map((letter, index) => (
+                        <span
+                          className="letter"
+                          key={index}
+                          style={{ "--i": row * NAME[0].length + index }}
+                        >
+                          {letter}
+                        </span>
+                      ))}
+                    </span>
+                  ))}
                 </h1>
-                <p className="hero-subtitle">
-                  AI &amp; Cloud Engineer with 2+ years of experience building LLM
-                  workflows, AI agents and cloud-native backends. I turn complex
-                  requirements into reliable AI systems with Python, Java, AWS
-                  and Azure.
-                </p>
-                <div className="hero-meta" aria-label="Career highlights">
-                  <span className="tag">AI &amp; Cloud Engineer</span>
-                  <span className="tag">AWS &amp; Azure Certified</span>
-                  <span className="tag">Previously at TCS</span>
-                  <span className="tag">Pune, India</span>
-                  <span className="tag">RGPV CSE · 8.7/10</span>
-                </div>
-                <div className="hero-type" aria-live="polite">
-                  <span className="accent">I build:</span>
-                  <span>{typewriterText}</span>
-                  <span className="sr-only">
-                    AI agents and RAG systems, LLM workflows, conversational AI, cloud-native backends, MLOps tools
-                  </span>
-                </div>
-                <div className="hero-actions">
-                  <a
-                    href="#projects"
-                    className="btn btn-primary"
-                    onClick={(event) => scrollToSection(event, "projects")}
-                  >
-                    View Projects
-                  </a>
-                  <a href="/resume/Chirag_Dhunna.pdf" className="btn" download>
-                    Download Resume
-                  </a>
-                  <a href="mailto:chiragdhunna2468@gmail.com" className="btn">
-                    Contact Me
-                  </a>
-                </div>
-                <div className="social-links" aria-label="Social links">
-                  <a
-                    className="social-btn"
-                    href="https://github.com/chiragdhunna"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="GitHub"
-                  >
-                    <AiFillGithub />
-                  </a>
-                  <a
-                    className="social-btn"
-                    href="https://www.linkedin.com/in/chiragdhunna/"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="LinkedIn"
-                  >
-                    <FaLinkedinIn />
-                  </a>
-                  <a
-                    className="social-btn"
-                    href="https://x.com/ChiragDhunna"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Twitter/X"
-                  >
-                    <AiOutlineTwitter />
-                  </a>
-                  <a
-                    className="social-btn"
-                    href="https://www.instagram.com/chiragdhunna/"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Instagram"
-                  >
-                    <AiFillInstagram />
-                  </a>
-                </div>
-                <div className="hero-badges" aria-label="Highlights">
-                  <span className="tag">10,000+ concurrent users</span>
-                  <span className="tag">99.9% uptime systems</span>
-                  <span className="tag">50% faster releases</span>
-                  <span className="tag">1,000+ live viewers</span>
+                <div className="hero-rest">
+                  <p className="hero-subtitle">
+                    AI &amp; Cloud Engineer with 2+ years of experience building LLM
+                    workflows, AI agents and cloud-native backends. I turn complex
+                    requirements into reliable AI systems with Python, Java, AWS
+                    and Azure.
+                  </p>
+                  <div className="hero-meta" aria-label="Career highlights">
+                    <span className="tag">AI &amp; Cloud Engineer</span>
+                    <span className="tag">AWS &amp; Azure Certified</span>
+                    <span className="tag">Previously at TCS</span>
+                    <span className="tag">Pune, India</span>
+                    <span className="tag">RGPV CSE · 8.7/10</span>
+                  </div>
+                  <div className="hero-type" aria-live="polite">
+                    <span className="accent">I build:</span>
+                    <span>{typewriterText}</span>
+                    <span className="sr-only">
+                      AI agents and RAG systems, LLM workflows, conversational AI, cloud-native backends, MLOps tools
+                    </span>
+                  </div>
+                  <div className="hero-actions">
+                    <a
+                      href="#projects"
+                      className="btn btn-primary"
+                      onClick={(event) => scrollToSection(event, "projects")}
+                    >
+                      View Projects
+                    </a>
+                    <a
+                      href="/resume/Chirag_Dhunna.pdf"
+                      className="btn"
+                      download
+                      onClick={() => passMission("You got Chirag's resume")}
+                    >
+                      Download Resume
+                    </a>
+                    <a href="mailto:chiragdhunna2468@gmail.com" className="btn">
+                      Contact Me
+                    </a>
+                  </div>
+                  <div className="social-links" aria-label="Social links">
+                    <a
+                      className="social-btn"
+                      href="https://github.com/chiragdhunna"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="GitHub"
+                    >
+                      <AiFillGithub />
+                    </a>
+                    <a
+                      className="social-btn"
+                      href="https://www.linkedin.com/in/chiragdhunna/"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="LinkedIn"
+                    >
+                      <FaLinkedinIn />
+                    </a>
+                    <a
+                      className="social-btn"
+                      href="https://x.com/ChiragDhunna"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Twitter/X"
+                    >
+                      <AiOutlineTwitter />
+                    </a>
+                    <a
+                      className="social-btn"
+                      href="https://www.instagram.com/chiragdhunna/"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Instagram"
+                    >
+                      <AiFillInstagram />
+                    </a>
+                  </div>
+                  <dl className="hero-stats" aria-label="Highlights">
+                    {STATS.map(([value, name]) => (
+                      <div key={name}>
+                        <dt>{name}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </div>
-              <div className="hero-card" data-reveal>
-                <div className="hero-avatar-wrap">
-                  <img
-                    src="/assets/avatar.svg"
-                    alt="Illustrated avatar of Chirag Dhunna"
-                  />
-                </div>
+              <div className="hero-road" data-road>
+                <button
+                  type="button"
+                  className="nitro"
+                  onClick={() => window.dispatchEvent(new Event(NITRO_EVENT))}
+                >
+                  Hit the nitro
+                </button>
               </div>
             </div>
           </div>
         </section>
+
+        <div className="drive" data-drive="about" aria-hidden="true" />
 
         {/* ── ABOUT ── */}
         <section id="about" aria-labelledby="about-heading">
@@ -659,6 +724,12 @@ function Portfolio() {
               {/* RIGHT — Experience timeline */}
               <div className="experience-section" data-reveal>
                 <div className="exp-scroll-container">
+                  <span className="lane" aria-hidden="true">
+                    <svg className="lane-car" data-lane-car viewBox="0 0 20 40">
+                      <rect x="2" y="2" width="16" height="36" rx="6" />
+                      <path d="M5 13 H15 L14 19 H6 Z M6 28 H14 L15 32 H5 Z" />
+                    </svg>
+                  </span>
                   <div className="exp-card">
                     <div className="exp-timeline-dot" aria-hidden="true" />
                     <div className="exp-card-content">
@@ -710,12 +781,14 @@ function Portfolio() {
           </div>
         </section>
 
+        <div className="drive" data-drive="stack" aria-hidden="true" />
+
         {/* ── STACK ── */}
         <section id="stack" aria-labelledby="stack-heading">
           <div className="container">
             <span className="section-label">03. Tech Stack</span>
             <h2 id="stack-heading" className="section-heading" data-reveal>
-              Languages, frameworks, and tools
+              The arsenal
             </h2>
             <p className="section-lead" data-reveal>
               My stack is centered on AI engineering: agents, retrieval and model
@@ -728,8 +801,8 @@ function Portfolio() {
                 <div className="stack-group" data-reveal key={title}>
                   <h3>{title}</h3>
                   <div className="chips">
-                    {items.map((item) => (
-                      <span className="chip" key={item}>
+                    {items.map((item, index) => (
+                      <span className="chip" key={item} style={{ "--i": index }}>
                         {item}
                       </span>
                     ))}
@@ -755,12 +828,13 @@ function Portfolio() {
                   aria-label="GitHub contribution calendar"
                 >
                   {contributions.length > 0 ? (
-                    contributions.map((day) => (
+                    contributions.map((day, index) => (
                       <div
                         key={day.date}
                         className="contrib-cell"
                         title={`${day.date}: ${day.count} contributions`}
                         style={{
+                          "--i": Math.floor(index / 7),
                           backgroundColor:
                             contributorColors[day.level] ||
                             contributorColors[0],
@@ -781,12 +855,14 @@ function Portfolio() {
           </div>
         </section>
 
+        <div className="drive" data-drive="projects" aria-hidden="true" />
+
         {/* ── PROJECTS ── */}
         <section id="projects" aria-labelledby="projects-heading">
           <div className="container">
             <span className="section-label">04. Projects</span>
             <h2 id="projects-heading" className="section-heading" data-reveal>
-              Selected work
+              Missions completed
             </h2>
             <p className="section-lead" data-reveal>
               The project feed reads from the same CMS data file the public site
@@ -904,12 +980,14 @@ function Portfolio() {
           </div>
         </section>
 
+        <div className="drive" data-drive="certs" aria-hidden="true" />
+
         {/* ── CERTS ── */}
         <section id="certs" aria-labelledby="certs-heading">
           <div className="container">
             <span className="section-label">05. Certifications</span>
             <h2 id="certs-heading" className="section-heading" data-reveal>
-              Certifications and credentials
+              Trophies unlocked
             </h2>
             <p className="section-lead" data-reveal>
               This section is powered by the same cert JSON feed and degrades
@@ -1069,6 +1147,8 @@ function Portfolio() {
           </div>
         </section>
 
+        <div className="drive" data-drive="contact" aria-hidden="true" />
+
         {/* ── CONTACT ── */}
         <section
           id="contact"
@@ -1078,7 +1158,7 @@ function Portfolio() {
           <div className="container">
             <span className="section-label">06. Contact</span>
             <h2 id="contact-heading" className="section-heading" data-reveal>
-              Let's build something
+              Reach me before they do
             </h2>
             <p className="section-lead contact-copy" data-reveal>
               Feel free to connect. I keep the public site intentionally simple:

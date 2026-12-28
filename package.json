@@ -16,7 +16,6 @@
     "react-parallax-tilt": "^1.7.42",
     "react-pdf": "^7.5.1",
     "react-router-dom": "^6.2.2",
-    "react-tsparticles": "^1.42.2",
     "typewriter-effect": "^2.18.2"
   },
   "scripts": {
@@ -25,7 +24,7 @@
     "dev": "vite",
     "build": "npm run build-knowledge && vite build && cp dist/index.html dist/404.html",
     "preview": "vite preview",
-    "test": "node --test src/components/Admin/admin.test.js src/components/Home/home.test.js src/tests/categories.test.js src/tests/cms-worker.test.js src/tests/chatbot.test.js src/tests/content-encoding.test.js src/tests/cert-issuer-filter.test.js src/tests/homepage-filters.test.js src/tests/issuers.test.js src/tests/repo-comprehensive.test.js",
+    "test": "node --test src/components/Admin/admin.test.js src/components/Home/home.test.js src/tests/categories.test.js src/tests/cms-worker.test.js src/tests/chatbot.test.js src/tests/content-encoding.test.js src/tests/cert-issuer-filter.test.js src/tests/homepage-filters.test.js src/tests/issuers.test.js src/tests/repo-comprehensive.test.js src/tests/theme-and-scene.test.js",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "deploy-worker": "wrangler deploy workers/index.ts",

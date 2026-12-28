@@ -36,7 +36,7 @@ function CertCard(props) {
 
       <Card.Body className="d-flex flex-column">
         <Card.Title>{props.title}</Card.Title>
-        <Card.Text style={{ color: "#c9d1d9", marginBottom: "0.25rem" }}>
+        <Card.Text style={{ color: "var(--muted)", marginBottom: "0.25rem" }}>
           {props.issuer}
           {year ? ` • ${year}` : ""}
         </Card.Text>

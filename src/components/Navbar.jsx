@@ -8,6 +8,7 @@ import {
   AiOutlineUser,
   AiOutlineSafetyCertificate,
 } from "react-icons/ai";
+import ThemeToggle from "./Theme/ThemeToggle";
 import { Link, useLocation } from "react-router-dom";
 import { CgFileDocument } from "react-icons/cg";
 
@@ -46,6 +47,7 @@ function NavBar() {
           <span></span>
           <span></span>
         </Navbar.Toggle>
+        <ThemeToggle className="order-md-last ms-md-3" />
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav className="ms-auto" defaultActiveKey="#home">
             <Nav.Item>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import CertCard from "./CertCard";
-import Particle from "../Particle";
+import ViceScene from "../Vice/ViceScene";
 import "../Projects/Projects.css";
 import CategoryFilterDropdown from "../common/CategoryFilterDropdown";
 import { categoryMatches, getAvailableCategories } from "../../utils/categories";
@@ -84,12 +84,12 @@ function Certifications() {
 
   return (
     <Container fluid className="project-section" style={{ minHeight: "calc(100vh / var(--page-zoom))" }}>
-      <Particle />
+      <ViceScene />
       <Container>
         <h1 className="project-heading">
           My <strong className="purple">Certifications</strong>
         </h1>
-        <p style={{ color: "white" }}>
+        <p style={{ color: "var(--ink)" }}>
           Here are some certifications and credentials I've earned.
         </p>
 
@@ -177,7 +177,7 @@ function Certifications() {
               </Col>
             ))
           ) : (
-            <p style={{ color: "white", textAlign: "center", gridColumn: "1 / -1" }}>
+            <p style={{ color: "var(--ink)", textAlign: "center", gridColumn: "1 / -1" }}>
               No Certifications Available
             </p>
           )}
