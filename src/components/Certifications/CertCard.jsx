@@ -34,7 +34,7 @@ function CertCard(props) {
         />
       </div>
 
-      <Card.Body>
+      <Card.Body className="d-flex flex-column">
         <Card.Title>{props.title}</Card.Title>
         <Card.Text style={{ color: "#c9d1d9", marginBottom: "0.25rem" }}>
           {props.issuer}
@@ -46,7 +46,7 @@ function CertCard(props) {
           </Card.Text>
         )}
 
-        <div className="d-flex justify-content-center gap-2">
+        <div className="d-flex justify-content-center gap-2 mt-auto">
           {props.pdfUrl && (
             <Button
               variant="primary"

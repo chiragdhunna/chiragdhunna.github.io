@@ -1,10 +1,27 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
 
 function ProjectCards(props) {
+  const textRef = useRef(null);
+  const [expanded, setExpanded] = useState(false);
+  const [isLong, setIsLong] = useState(false);
+
+  useEffect(() => {
+    if (expanded) return undefined;
+    const measure = () => {
+      const text = textRef.current;
+      setIsLong(text.scrollHeight > text.clientHeight + 2);
+    };
+    measure();
+    // The web font can change where lines wrap after the first measurement.
+    document.fonts?.ready.then(() => textRef.current && measure());
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [expanded, props.description]);
+
   return (
     <Card className="project-card-view">
       <div
@@ -32,12 +49,26 @@ function ProjectCards(props) {
           }}
         />
       </div>
-      <Card.Body>
+      <Card.Body className="d-flex flex-column">
         <Card.Title>{props.title}</Card.Title>
-        <Card.Text style={{ textAlign: "left" }}>
+        <Card.Text
+          ref={textRef}
+          className={`project-text${expanded ? " is-expanded" : ""}`}
+        >
           {props.description}
         </Card.Text>
-        <div className="d-flex gap-2">
+        {/* Kept but invisible for short texts, so every card has one height. */}
+        <button
+          type="button"
+          className="project-more"
+          style={{ visibility: isLong ? "visible" : "hidden" }}
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+          aria-label={`${expanded ? "Show less" : "Show more"} about ${props.title}`}
+        >
+          {expanded ? "Show less" : "Show more"}
+        </button>
+        <div className="d-flex gap-2 mt-auto">
           <Button variant="primary" href={props.ghLink} target="_blank">
             <BsGithub /> &nbsp;
             {props.isBlog ? "Blog" : "GitHub"}

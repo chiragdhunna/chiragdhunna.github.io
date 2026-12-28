@@ -159,7 +159,10 @@ function Certifications() {
           </>
         )}
 
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
+        <Row
+          className="cert-cards"
+          style={{ justifyContent: "center", paddingBottom: "10px" }}
+        >
           {filteredCerts.length > 0 ? (
             filteredCerts.map((cert, index) => (
               <Col md={6} lg={4} className="project-card" key={cert.id || index}>
@@ -174,7 +177,7 @@ function Certifications() {
               </Col>
             ))
           ) : (
-            <p style={{ color: "white", textAlign: "center" }}>
+            <p style={{ color: "white", textAlign: "center", gridColumn: "1 / -1" }}>
               No Certifications Available
             </p>
           )}

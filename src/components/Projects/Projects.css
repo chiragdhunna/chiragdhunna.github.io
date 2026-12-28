@@ -175,3 +175,54 @@
     display: none;
   }
 }
+
+/* ── Equal card sizes ── */
+.project-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  height: 9em; /* 6 lines */
+  margin-bottom: 0.25rem;
+  overflow: hidden;
+  line-height: 1.5;
+  text-align: left;
+}
+.project-text.is-expanded {
+  display: block;
+  height: auto;
+}
+.project-more {
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: #d9a3f5;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+/* ".row" makes these win over Bootstrap's own row and column rules. */
+.row.cert-cards {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: 1fr;
+}
+.row.cert-cards > * {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .row.cert-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 992px) {
+  .row.cert-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* Narrow three-column cards: keeps long names on one line. */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .project-card-view .card-title {
+    font-size: 1.05rem;
+  }
+}
