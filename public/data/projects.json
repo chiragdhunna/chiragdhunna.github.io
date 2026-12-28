@@ -1,5 +1,23 @@
 [
   {
+    "id": "clinicflow-opd-scribe",
+    "slug": "clinicflow-opd-scribe",
+    "name": "ClinicFlow — AI-Powered OPD Scribe",
+    "description": "AI-assisted documentation for busy Indian outpatient clinics. Converts fictional consultation transcripts into evidence-linked SOAP notes using Gemini, deterministic validation, dose and negation safeguards, editable review and approval, and a local fallback. Includes multilingual simulation cases, source audit, and 48 automated tests. Deployed on Vercel; a synthetic-data prototype, not clinically validated.",
+    "categories": [
+      "AI",
+      "LLM",
+      "Healthcare",
+      "Full Stack",
+      "JavaScript",
+      "Vercel"
+    ],
+    "imageUrl": "https://clinicflow-opd-scribe.vercel.app/favicon.svg",
+    "ghLink": "https://github.com/chiragdhunna/clinicflow-opd-scribe",
+    "demoLink": "https://clinicflow-opd-scribe.vercel.app/",
+    "createdAt": "2026-12-28T10:20:00.000Z"
+  },
+  {
     "id": "midrunswap",
     "slug": "midrunswap",
     "name": "MidrunSwap",
