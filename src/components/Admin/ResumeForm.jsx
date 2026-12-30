@@ -92,7 +92,7 @@ function ResumeForm({ onSuccess }) {
 
   return (
     <div className="resume-form-container">
-      <h2>Upload Resume</h2>
+      <h3>Upload Resume</h3>
       <p className="resume-form-subtitle">
         Upload a new resume to replace the existing one
       </p>
@@ -103,7 +103,7 @@ function ResumeForm({ onSuccess }) {
             <div
               className={`file-input-box ${isDragging ? "file-input-box--dragging" : ""}`}
             >
-              <span className="file-icon">📄</span>
+              <i className="ti ti-file-upload file-icon" aria-hidden="true"></i>
               <span className="file-text">
                 {resumeFile
                   ? resumeFile.name
@@ -126,8 +126,7 @@ function ResumeForm({ onSuccess }) {
         </div>
 
         {message && (
-          <div className={`form-message ${messageType}`}>
-            {messageType === "success" && "✓ "}
+          <div className={`form-message ${messageType}`} role="status">
             {message}
           </div>
         )}

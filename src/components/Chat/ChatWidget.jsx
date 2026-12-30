@@ -3,6 +3,9 @@ import { AiOutlineClose, AiOutlineMessage, AiOutlineSend } from "react-icons/ai"
 import { MAX_QUESTION, askChat, splitLinks } from "./chatApi";
 import "./ChatWidget.css";
 
+// Opens the chat with a question from elsewhere on the page.
+export const ASK_EVENT = "chat:ask";
+
 const SUGGESTIONS = [
   "What does Chirag do?",
   "Which AI projects has Chirag built?",
@@ -84,6 +87,17 @@ function ChatWidget() {
     setMessages([...next, answer]);
     setWaiting(false);
   };
+
+  const askRef = useRef(ask);
+  askRef.current = ask;
+  useEffect(() => {
+    const handleAsk = (event) => {
+      setOpen(true);
+      askRef.current(event.detail);
+    };
+    window.addEventListener(ASK_EVENT, handleAsk);
+    return () => window.removeEventListener(ASK_EVENT, handleAsk);
+  }, []);
 
   return (
     <div className={`chat-widget${open ? " is-open" : ""}`}>

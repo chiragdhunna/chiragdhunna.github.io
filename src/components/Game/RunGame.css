@@ -1,0 +1,333 @@
+/* The Interview Run. The scene comes in front of the page while it is on. */
+.is-running .vice-scene {
+  z-index: 140;
+}
+.run {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 150;
+  color: #fff3ea;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: menu-in 0.35s ease-out;
+}
+.run-pad {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  touch-action: none;
+}
+
+.run-hud {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 16px 22px 26px;
+  background: linear-gradient(rgba(13, 7, 24, 0.9), rgba(13, 7, 24, 0.66) 65%, transparent);
+  pointer-events: none;
+}
+.run-lives {
+  display: flex;
+  gap: 8px;
+  color: #ff8fc0;
+  font-size: 26px;
+}
+.run-lives .is-gone {
+  opacity: 0.25;
+}
+.run-score {
+  order: 3;
+  margin: 0;
+  color: #ffb45e;
+  font-family: var(--display);
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+.run-score span {
+  color: #fff3ea;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+}
+.run-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  order: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.run-skills li {
+  padding: 3px 11px 4px;
+  border: 1px solid rgba(255, 243, 234, 0.4);
+  border-radius: 3px;
+  color: #dccbe6;
+  font-size: 0.9rem;
+}
+.run-skills .is-got {
+  border-color: #7ff0e4;
+  background: #7ff0e4;
+  color: #12061f;
+  font-weight: 700;
+  animation: pickup 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+.run-shout {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  margin: 0;
+  padding: 2px 22px 6px;
+  border-radius: 4px;
+  background: rgba(13, 7, 24, 0.82);
+  color: #ffb199;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 6vw, 3.4rem);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: run-shout 1.1s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.run-shout:empty {
+  display: none;
+}
+.run-shout.is-good {
+  color: #a8fff5;
+}
+@keyframes run-shout {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.5);
+  }
+  18%,
+  65% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -34px);
+  }
+}
+
+.run-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+.portfolio-page .run-controls button,
+.portfolio-page .run-close {
+  min-height: 52px;
+  border: 1px solid rgba(255, 243, 234, 0.55);
+  border-radius: 999px;
+  background: rgba(13, 7, 24, 0.8);
+  color: #fff3ea;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.portfolio-page .run-controls button:active {
+  transform: scale(0.94);
+}
+.portfolio-page .run-controls .run-move,
+.portfolio-page .run-controls .run-pause {
+  width: 58px;
+}
+.portfolio-page .run-controls .run-nitro {
+  padding: 0 24px;
+  border-color: #ff7db7;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.portfolio-page .run-nitro span {
+  margin-left: 6px;
+  color: #ffb45e;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+.portfolio-page .run-nitro:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.is-boosting .run-nitro {
+  background: #b81560;
+  opacity: 1 !important;
+}
+
+.run-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 30px 32px 28px;
+  overflow-y: auto;
+  border-radius: 4px;
+  background: rgba(13, 7, 24, 0.94);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  animation: run-card 0.5s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+@keyframes run-card {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -38%) scale(0.92);
+  }
+}
+.run-card h2 {
+  margin: 0;
+  background: linear-gradient(170deg, #ffb45e 15%, #ff5ba3 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 8vw, 3.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.run-card.is-lost h2 {
+  background: none;
+  color: #ff8a7a;
+}
+.run-card > p {
+  margin: 12px 0 0;
+  color: #eadcf0;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+.run-card .run-result {
+  color: #ffb45e;
+  font-family: var(--display);
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+.run-result span {
+  color: #eadcf0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+}
+.run-keys {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.portfolio-page .run-keys kbd {
+  border-color: #a08fb4;
+  background: #2b1a47;
+  color: #fff3ea;
+}
+.run-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+/* The game is always dark, whatever the theme. */
+.portfolio-page .run-actions .btn {
+  border-color: rgba(255, 243, 234, 0.4);
+  background: #2b1a47;
+  color: #fff3ea;
+}
+.portfolio-page .run-actions .btn-primary {
+  border-color: transparent;
+  background: linear-gradient(170deg, #ffb45e 15%, #ff5ba3 85%) !important;
+  color: #1d0620;
+}
+.portfolio-page .run :focus-visible {
+  outline-color: #7ff0e4 !important;
+}
+.portfolio-page .run-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 52px;
+}
+.run-hud ~ .run-close {
+  top: auto;
+  bottom: 18px;
+}
+@media (max-width: 900px) {
+  .run-hud {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    padding: 12px 14px 22px;
+  }
+  .run-skills {
+    grid-column: 1 / -1;
+    order: 4;
+    gap: 5px;
+  }
+  .run-skills li {
+    padding: 2px 8px 3px;
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 400px) {
+  .run-controls {
+    gap: 9px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .portfolio-page .run-controls .run-nitro {
+    padding: 0 16px;
+  }
+}
+@media (max-height: 480px) {
+  /* One arrow under each thumb, so the car stays in sight. */
+  .run-controls {
+    justify-content: space-between;
+  }
+  .run-hud {
+    grid-template-columns: auto 1fr auto;
+    padding: 8px 14px 14px;
+  }
+  .run-skills {
+    grid-column: auto;
+    order: 2;
+  }
+  .run-skills li {
+    padding: 0 7px 1px;
+    font-size: 0.75rem;
+  }
+  .run-card {
+    padding: 18px 24px;
+  }
+  .run-card h2 {
+    font-size: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .run,
+  .run-card,
+  .run-shout,
+  .run-skills .is-got {
+    animation: none !important;
+  }
+}

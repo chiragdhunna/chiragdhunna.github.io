@@ -19,7 +19,12 @@ test("Theme: unknown values fall back to dark and the switch goes both ways", ()
 });
 
 test("Theme: text and accents stay readable in both themes (WCAG AA)", () => {
-  const [dark, light] = read("../theme.css").split('[data-theme="light"]');
+  // The admin panel adds a few colours of its own.
+  const [dark, light] = [0, 1].map((half) =>
+    ["../theme.css", "../components/Admin/AdminTheme.css"]
+      .map((path) => read(path).split('[data-theme="light"]')[half])
+      .join("\n"),
+  );
   const luminance = (hex) => {
     const [r, g, b] = [1, 3, 5].map((i) => {
       const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -38,6 +43,13 @@ test("Theme: text and accents stay readable in both themes (WCAG AA)", () => {
       ["accent", "surface"],
       ["accent-2", "surface"],
       ["on-accent", "accent"],
+      ["ink", "field"],
+      ["muted", "field"],
+      ["faint", "field"],
+      ["danger", "surface"],
+      ["ok", "surface"],
+      ["on-field", "accent-2"],
+      ["on-field", "danger"],
     ]) {
       const [a, b] = [luminance(color(text)), luminance(color(back))];
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);

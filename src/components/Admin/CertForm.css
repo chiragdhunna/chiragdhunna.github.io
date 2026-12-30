@@ -11,7 +11,7 @@
   min-height: 0;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #35383c transparent;
+  scrollbar-color: var(--faint) transparent;
   padding: 20px;
 }
 
@@ -24,12 +24,12 @@
 }
 
 .cf-body::-webkit-scrollbar-thumb {
-  background: #35383c;
+  background: var(--faint);
   border-radius: 3px;
 }
 
 .cf-body::-webkit-scrollbar-thumb:hover {
-  background: #484c52;
+  background: var(--muted);
 }
 
 .cf-grid {
@@ -49,34 +49,32 @@
 }
 
 .cf-label {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #5f6368;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--faint);
 }
 
 .cf-req {
-  color: #f0a500;
+  color: var(--accent-2);
   margin-left: 2px;
 }
 
 .cf-optional {
-  color: #5f6368;
+  color: var(--faint);
   margin-left: 4px;
-  font-size: 11px;
+  font-size: 13px;
   text-transform: none;
   letter-spacing: 0;
 }
 
 .cf-input {
-  background: #1d1f21;
-  border: 1px solid #2a2c2f;
+  background: var(--field);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  color: #e8eaed;
-  font-family: "DM Sans", sans-serif;
-  font-size: 13px;
-  padding: 8px 11px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+  padding: 10px 13px;
   outline: none;
   transition:
     border-color 0.15s,
@@ -86,12 +84,12 @@
 }
 
 .cf-input:focus {
-  border-color: #c8891a;
-  box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-2-rgb), 0.08);
 }
 
 .cf-input::placeholder {
-  color: #5f6368;
+  color: var(--faint);
 }
 .cf-input:disabled {
   opacity: 0.5;
@@ -105,32 +103,32 @@
 }
 
 .cf-cat {
-  background: #1d1f21;
-  border: 1px solid #2a2c2f;
+  background: var(--field);
+  border: 1px solid var(--line);
   border-radius: 4px;
-  color: #9aa0a8;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
+  color: var(--muted);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
   padding: 5px 10px;
   cursor: pointer;
   transition: all 0.12s;
 }
 
 .cf-cat:hover:not(:disabled) {
-  border-color: #35383c;
-  color: #e8eaed;
+  border-color: var(--faint);
+  color: var(--ink);
 }
 
 .cf-cat--on {
-  background: rgba(240, 165, 0, 0.1);
-  border-color: #c8891a;
-  color: #f0a500;
+  background: rgba(var(--accent-2-rgb), 0.1);
+  border-color: var(--accent);
+  color: var(--accent-2);
 }
 
 .cf-cat--custom {
-  background: rgba(91, 156, 246, 0.1);
-  border-color: #5b9cf6;
-  color: #5b9cf6;
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .cf-cat:disabled {
@@ -144,12 +142,12 @@
 }
 
 .cf-cat-input {
-  background: #1d1f21;
-  border: 1px dashed #35383c;
+  background: var(--field);
+  border: 1px dashed var(--faint);
   border-radius: 4px;
-  color: #e8eaed;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
   padding: 5px 10px;
   outline: none;
   width: 120px;
@@ -159,13 +157,13 @@
 }
 
 .cf-cat-input:focus {
-  border-color: #c8891a;
+  border-color: var(--accent);
   border-style: solid;
-  box-shadow: 0 0 0 3px rgba(240, 165, 0, 0.08);
+  box-shadow: 0 0 0 3px rgba(var(--accent-2-rgb), 0.08);
 }
 
 .cf-cat-input::placeholder {
-  color: #5f6368;
+  color: var(--faint);
 }
 
 .cf-cat-input:disabled {
@@ -181,13 +179,13 @@
 
 /* Upload zone */
 .cf-upload-zone {
-  border: 1px dashed #35383c;
+  border: 1px dashed var(--faint);
   border-radius: 8px;
   padding: 20px;
   text-align: center;
   cursor: pointer;
   transition: all 0.15s;
-  background: #1d1f21;
+  background: var(--field);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -195,8 +193,8 @@
 }
 
 .cf-upload-zone:hover {
-  border-color: #c8891a;
-  background: rgba(240, 165, 0, 0.05);
+  border-color: var(--accent);
+  background: rgba(var(--accent-2-rgb), 0.05);
 }
 
 .cf-upload-zone--pdf {
@@ -205,24 +203,24 @@
 
 .cf-upload-icon {
   font-size: 22px;
-  color: #5f6368;
+  color: var(--faint);
   margin-bottom: 2px;
 }
 
 .cf-upload-text {
   font-size: 13px;
-  color: #9aa0a8;
+  color: var(--muted);
 }
 
 .cf-upload-link {
-  color: #f0a500;
-  font-family: "IBM Plex Mono", monospace;
+  color: var(--accent-2);
+  font-family: "Space Grotesk", sans-serif;
 }
 
 .cf-upload-hint {
-  font-size: 11px;
-  color: #5f6368;
-  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  color: var(--faint);
+  font-family: "Space Grotesk", sans-serif;
 }
 
 /* Image preview */
@@ -235,25 +233,25 @@
 .cf-preview-img {
   height: 72px;
   border-radius: 6px;
-  border: 1px solid #2a2c2f;
+  border: 1px solid var(--line);
   object-fit: cover;
 }
 
 .cf-preview-label {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #5f6368;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--faint);
   flex: 1;
 }
 
 .cf-clear-btn {
-  background: #e05252;
+  background: var(--danger);
   border: none;
   border-radius: 50%;
   width: 20px;
   height: 20px;
-  color: #fff;
-  font-size: 11px;
+  color: var(--on-field);
+  font-size: 13px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -263,7 +261,7 @@
 }
 
 .cf-clear-btn:hover {
-  background: #c84040;
+  background: var(--danger);
 }
 
 /* PDF row */
@@ -272,21 +270,21 @@
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  background: #1d1f21;
-  border: 1px solid #2a2c2f;
+  background: var(--field);
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 
 .cf-pdf-icon {
   font-size: 18px;
-  color: #e05252;
+  color: var(--danger);
   flex-shrink: 0;
 }
 
 .cf-pdf-name {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #9aa0a8;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--muted);
   flex: 1;
   white-space: nowrap;
   overflow: hidden;
@@ -295,38 +293,38 @@
 
 .cf-pdf-clear {
   background: none;
-  border: 1px solid #2a2c2f;
+  border: 1px solid var(--line);
   border-radius: 4px;
-  color: #5f6368;
-  font-size: 11px;
+  color: var(--faint);
+  font-size: 13px;
   padding: 2px 7px;
   cursor: pointer;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "Space Grotesk", sans-serif;
   transition: all 0.12s;
   flex-shrink: 0;
 }
 
 .cf-pdf-clear:hover {
-  border-color: #e05252;
-  color: #e05252;
+  border-color: var(--danger);
+  color: var(--danger);
 }
 
 .cf-pdf-replace {
   cursor: pointer;
   background: none;
-  border: 1px solid #2a2c2f;
+  border: 1px solid var(--line);
   border-radius: 4px;
-  color: #5f6368;
-  font-size: 11px;
+  color: var(--faint);
+  font-size: 13px;
   padding: 2px 7px;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: "Space Grotesk", sans-serif;
   transition: all 0.12s;
   flex-shrink: 0;
 }
 
 .cf-pdf-replace:hover {
-  border-color: #f0a500;
-  color: #f0a500;
+  border-color: var(--accent-2);
+  color: var(--accent-2);
 }
 
 .cf-pdf-replace-link {
@@ -336,8 +334,8 @@
 /* Footer */
 .cf-footer {
   padding: 14px 20px;
-  border-top: 1px solid #2a2c2f;
-  background: #161719;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -345,16 +343,16 @@
 }
 
 .cf-hint {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #5f6368;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--faint);
   flex: 1;
 }
 
 .cf-msg-ok {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #4caf7d;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--ok);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -362,9 +360,9 @@
 }
 
 .cf-msg-err {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #e05252;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--danger);
   flex: 1;
 }
 
@@ -372,8 +370,8 @@
   padding: 9px 20px;
   border: none;
   border-radius: 6px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s;
@@ -381,7 +379,6 @@
   align-items: center;
   gap: 6px;
   white-space: nowrap;
-  letter-spacing: 0.04em;
 }
 
 .cf-btn:disabled {
@@ -390,22 +387,22 @@
 }
 
 .cf-btn--add {
-  background: #f0a500;
-  color: #0e0f11;
+  background: var(--accent-2);
+  color: var(--on-field);
 }
 
 .cf-btn--add:hover:not(:disabled) {
-  background: #f5b020;
+  background: var(--accent-2);
 }
 
 .cf-btn--save {
-  background: rgba(91, 156, 246, 0.1);
-  color: #5b9cf6;
-  border: 1px solid #5b9cf6;
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+  border: 1px solid var(--accent);
 }
 
 .cf-btn--save:hover:not(:disabled) {
-  background: rgba(91, 156, 246, 0.18);
+  background: rgba(var(--accent-rgb), 0.18);
 }
 
 @media (max-width: 768px) {

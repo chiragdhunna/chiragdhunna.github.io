@@ -4,6 +4,11 @@ import CertForm from "./CertForm";
 import ProjectForm from "./ProjectForm";
 import ResumeForm from "./ResumeForm";
 import { deleteProject, deleteCertification } from "./githubApi";
+import Character from "../Game/Character";
+import ThemeToggle from "../Theme/ThemeToggle";
+import MissionPassed, { passMission } from "../Vice/MissionPassed";
+import { FaAward, FaFileAlt, FaRocket } from "react-icons/fa";
+import "./AdminTheme.css";
 import "./AdminDashboard.css";
 
 const projectsDataUrl = `${import.meta.env.BASE_URL}data/projects.json`;
@@ -72,7 +77,7 @@ function useSyncPoller() {
 // ─────────────────────────────────────────────
 // CertsTab
 // ─────────────────────────────────────────────
-function CertsTab() {
+function CertsTab({ onItems }) {
   const [certs, setCerts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false); // subtle sync indicator
@@ -97,12 +102,17 @@ function CertsTab() {
   };
 
   useEffect(() => {
+    if (!loading) onItems(certs);
+  }, [certs, loading, onItems]);
+
+  useEffect(() => {
     fetchCerts();
     return () => stopPolling(); // cleanup on unmount
   }, []);
 
   // Called after add/edit success — wait for deploy to reflect new data
   const handleEditSuccess = () => {
+    passMission("Certification saved. It goes live in about a minute");
     setEditingCert(null);
     setSyncing(true);
     // We don't know the new slug easily here, so just poll until count changes
@@ -181,7 +191,8 @@ function CertsTab() {
             <input
               className="sidebar-search-input"
               type="text"
-              placeholder="search certs…"
+              placeholder="Search certifications"
+              aria-label="Search certifications"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -301,16 +312,13 @@ function CertsTab() {
       <div className="proj-main">
         <div className="main-topbar">
           <div>
-            <div className="mode-label">
-              {isEditing ? "EDIT MODE" : "ADD MODE"}
-            </div>
             <div className="mode-title">
-              {isEditing ? editingCert.name : "New certification"}
+              {isEditing ? `Edit ${editingCert.name}` : "New certification"}
             </div>
           </div>
           {isEditing && (
             <button className="cancel-btn" onClick={() => setEditingCert(null)}>
-              ✕ cancel
+              Cancel
             </button>
           )}
         </div>
@@ -330,7 +338,7 @@ function CertsTab() {
 // ─────────────────────────────────────────────
 // ProjectsTab
 // ─────────────────────────────────────────────
-function ProjectsTab() {
+function ProjectsTab({ onItems }) {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
@@ -355,11 +363,16 @@ function ProjectsTab() {
   };
 
   useEffect(() => {
+    if (!loading) onItems(projects);
+  }, [projects, loading, onItems]);
+
+  useEffect(() => {
     fetchProjects();
     return () => stopPolling();
   }, []);
 
   const handleEditSuccess = () => {
+    passMission("Project saved. It goes live in about a minute");
     setEditingProject(null);
     setSyncing(true);
     startPolling({
@@ -433,7 +446,8 @@ function ProjectsTab() {
             <input
               className="sidebar-search-input"
               type="text"
-              placeholder="search projects…"
+              placeholder="Search projects"
+              aria-label="Search projects"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -554,11 +568,8 @@ function ProjectsTab() {
       <div className="proj-main">
         <div className="main-topbar">
           <div>
-            <div className="mode-label">
-              {isEditing ? "EDIT MODE" : "ADD MODE"}
-            </div>
             <div className="mode-title">
-              {isEditing ? editingProject.name : "New project"}
+              {isEditing ? `Edit ${editingProject.name}` : "New project"}
             </div>
           </div>
           {isEditing && (
@@ -566,7 +577,7 @@ function ProjectsTab() {
               className="cancel-btn"
               onClick={() => setEditingProject(null)}
             >
-              ✕ cancel
+              Cancel
             </button>
           )}
         </div>
@@ -585,42 +596,106 @@ function ProjectsTab() {
 // ─────────────────────────────────────────────
 // AdminDashboard
 // ─────────────────────────────────────────────
+const TABS = [
+  { id: "certifications", label: "Certifications", place: "The Trophies", who: "cloud", Icon: FaAward },
+  { id: "projects", label: "Projects", place: "The Missions", who: "engineer", Icon: FaRocket },
+  { id: "resume", label: "Resume", place: "The Dossier", who: "explorer", Icon: FaFileAlt },
+];
+
+const loadList = (url) =>
+  fetch(`${url}?t=${Date.now()}`, { cache: "no-store" })
+    .then((response) => (response.ok ? response.json() : []))
+    .then((data) => (Array.isArray(data) ? data : []))
+    .catch(() => []);
+
+const newest = (lists) =>
+  lists
+    .flat()
+    .filter((item) => item.createdAt)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+
 function AdminDashboard({ onLogout }) {
   const [activeTab, setActiveTab] = useState("certifications");
+  const [projects, setProjects] = useState(null);
+  const [certs, setCerts] = useState(null);
   const navigate = useNavigate();
+  const tab = TABS.find(({ id }) => id === activeTab);
+  const latest = newest([projects || [], certs || []]);
+
+  // The open tab loads and reports its own list; this fills in the other one.
+  useEffect(() => {
+    let gone = false;
+    loadList(projectsDataUrl).then((list) => !gone && setProjects((now) => now || list));
+    loadList(certsDataUrl).then((list) => !gone && setCerts((now) => now || list));
+    return () => {
+      gone = true;
+    };
+  }, []);
 
   return (
     <div className="admin-dashboard">
-      <div className="admin-header">
-        <div className="admin-header-left">
-          <button className="home-btn" onClick={() => navigate("/")}>
-            <span className="home-btn-arrow">←</span>
-            <span className="home-btn-text">Home</span>
+      <MissionPassed />
+      <header className="admin-header">
+        <h1>The Safehouse</h1>
+        <div className="admin-header-right">
+          <ThemeToggle />
+          <button className="home-btn" onClick={() => navigate("/")} aria-label="View the site">
+            <span aria-hidden="true">←</span>
+            <span className="home-btn-text">View the site</span>
           </button>
-          <h1>Portfolio CMS</h1>
+          <button onClick={onLogout} className="logout-btn">
+            Log out
+          </button>
         </div>
-        <button onClick={onLogout} className="logout-btn">
-          Logout
-        </button>
+      </header>
+
+      <div className="admin-banner">
+        <div className="admin-art cast-stage" key={tab.who}>
+          <Character who={tab.who} />
+        </div>
+        <div className="admin-banner-side">
+          <h2 className="admin-place">{tab.place}</h2>
+          <dl className="admin-stats">
+            <div>
+              <dt>Projects</dt>
+              <dd>{projects ? projects.length : "…"}</dd>
+            </div>
+            <div>
+              <dt>Certifications</dt>
+              <dd>{certs ? certs.length : "…"}</dd>
+            </div>
+            {latest ? (
+              <div>
+                <dt>Latest addition</dt>
+                <dd title={latest.name}>{latest.name}</dd>
+              </div>
+            ) : null}
+          </dl>
+          <nav className="admin-tabs" aria-label="Admin sections">
+            {TABS.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                className={`tab-button ${activeTab === id ? "active" : ""}`}
+                aria-current={activeTab === id ? "page" : undefined}
+                onClick={() => setActiveTab(id)}
+              >
+                <Icon aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </nav>
+        </div>
       </div>
 
-      <div className="admin-tabs">
-        {["certifications", "projects", "resume"].map((tab) => (
-          <button
-            key={tab}
-            className={`tab-button ${activeTab === tab ? "active" : ""}`}
-            onClick={() => setActiveTab(tab)}
-          >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
-          </button>
-        ))}
-      </div>
-
-      <div className="admin-content">
-        {activeTab === "certifications" && <CertsTab />}
-        {activeTab === "projects" && <ProjectsTab />}
-        {activeTab === "resume" && <ResumeForm onSuccess={() => {}} />}
-      </div>
+      <main className="admin-content">
+        {activeTab === "certifications" && <CertsTab onItems={setCerts} />}
+        {activeTab === "projects" && <ProjectsTab onItems={setProjects} />}
+        {activeTab === "resume" && (
+          <ResumeForm
+            onSuccess={() => passMission("Resume uploaded. It goes live in about a minute")}
+          />
+        )}
+      </main>
     </div>
   );
 }
