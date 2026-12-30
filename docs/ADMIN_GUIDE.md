@@ -19,7 +19,7 @@ This guide describes how to manage portfolio content using the built-in Content 
 - **URL Route**: Navigate to `/admin` (e.g. `https://chiragdhunna.github.io/admin` or `https://localhost:3000/admin` in dev).
 - **Authentication**: Enter your admin password.
 - **Session Duration**: The system issues an HMAC-SHA256 JWT signed via the browser's Web Crypto API. The token expires automatically after **4 hours** and is stored securely in `sessionStorage`.
-- **Logout**: Click the **Logout** button in the dashboard header at any time to clear the session token.
+- **Logout**: Click the **Log out** button in the dashboard header at any time to clear the session token.
 
 ---
 

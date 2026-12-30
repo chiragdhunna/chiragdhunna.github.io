@@ -15,15 +15,15 @@
   width: 100%;
   max-height: 220px;
   overflow-y: auto;
-  background: #181a1b;
-  border: 1px solid #2a2c2f;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 6px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 10px 28px rgba(var(--shadow-rgb), 0.5);
   z-index: 60;
   padding: 4px;
   margin: 0;
   list-style: none;
-  font-family: "DM Sans", sans-serif;
+  font-family: "Space Grotesk", sans-serif;
   box-sizing: border-box;
 }
 
@@ -36,7 +36,7 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 13px;
-  color: #ccc;
+  color: var(--muted);
   cursor: pointer;
   user-select: none;
   transition:
@@ -54,43 +54,43 @@
 
 .cf-issuer-option:hover,
 .cf-issuer-option--highlighted {
-  background: rgba(240, 165, 0, 0.15);
-  color: #f0a500;
+  background: rgba(var(--accent-2-rgb), 0.15);
+  color: var(--accent-2);
 }
 
 .cf-issuer-option--selected {
-  color: #f0a500;
+  color: var(--accent-2);
   font-weight: 600;
 }
 
 .cf-issuer-badge {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
-  color: #888;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  color: var(--faint);
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--ink-rgb), 0.08);
   letter-spacing: 0.02em;
 }
 
 .cf-issuer-option--add {
-  border-top: 1px solid #2a2c2f;
+  border-top: 1px solid var(--line);
   margin-top: 4px;
   padding-top: 8px;
-  color: #f0a500;
+  color: var(--accent-2);
   font-weight: 500;
 }
 
 .cf-issuer-option--add:hover,
 .cf-issuer-option--add.cf-issuer-option--highlighted {
-  background: rgba(240, 165, 0, 0.2);
-  color: #ffbe33;
+  background: rgba(var(--accent-2-rgb), 0.2);
+  color: var(--accent-2);
 }
 
 .cf-issuer-empty {
   padding: 10px 12px;
-  font-size: 12px;
-  color: #666;
+  font-size: 14px;
+  color: var(--faint);
   text-align: center;
   font-style: italic;
 }

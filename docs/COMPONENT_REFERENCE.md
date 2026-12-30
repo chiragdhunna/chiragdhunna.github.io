@@ -43,6 +43,17 @@ chiragdhunna.github.io/
 │   │   ├── Home/                 # Legacy multi-page home view
 │   │   ├── Navbar.jsx            # Navigation bar for legacy routes
 │   │   ├── Vice/                 # Sunset highway scene, intro and "Mission passed" screen
+│   │   ├── Game/                 # Everything that makes the page a game
+│   │   │   ├── GameLayer.jsx     # Radar, radio button, trophies, cheats; opens the menu and the game
+│   │   │   ├── PauseMenu.jsx     # Map, progress, radio and cheats (Esc)
+│   │   │   ├── RunGame.jsx       # Screens and controls of The Interview Run
+│   │   │   ├── runRules.js       # Rules of the game: no drawing, no DOM
+│   │   │   ├── city.js           # The page as a map: stops, road and positions
+│   │   │   ├── progress.js       # Trophies, kept in the visitor's localStorage
+│   │   │   ├── audio.js          # Radio stations and sound effects (Web Audio)
+│   │   │   ├── Character.jsx     # The four illustrated characters
+│   │   │   ├── MissionBriefing.jsx # Full project details in a dialog
+│   │   │   └── OfferBuilder.jsx  # Writes the first email for a visitor
 │   │   ├── Portfolio/            # Modern single-page portfolio homepage
 │   │   │   ├── Portfolio.jsx     # Comprehensive single-page portfolio (Sections 01-06)
 │   │   │   └── Portfolio.css     # Portfolio styles, responsive grid, animations
@@ -88,3 +99,10 @@ chiragdhunna.github.io/
 ### 4. Utility Engines (`src/utils/`)
 - **categories.js**: Dynamic category aggregation (`getAvailableCategories`), case-insensitive equality checks (`categoryMatches`), and count derivation (`getItemCount`).
 - **issuers.js**: Built-in 18 default industry issuers, alias normalization map (`ISSUER_ALIASES`), and multi-faceted AND filter engine (`filterCerts`, `countCerts`).
+
+### 5. Game Layer (`src/components/Game/`)
+- **How the game is drawn**: `RunGame.jsx` sends a run from `runRules.js` to `ViceScene.jsx` in a `vice:run` event. The scene calls `tick()` once a frame and draws `run.items`.
+- **Adding an obstacle**: add its name to `OBSTACLES` in `runRules.js`, a picture to `ART` or `LETTERED` and a size to `SIZES` in `ViceScene.jsx`, and a crash message to `CRASHES` in `RunGame.jsx`. `src/tests/game.test.js` fails if one is missing.
+- **Adding a trophy**: add it to `TROPHIES` in `progress.js` and call `unlock("id")` where it is earned.
+- **Accessibility**: sound is off until the visitor turns it on, dialogs keep the keyboard focus, and `prefers-reduced-motion` stops everything that loops. The driving game can still be started then, without the camera shake.
+- **Without WebGL** the scene falls back to a CSS sunset and the buttons for the game are hidden (`.needs-scene`).

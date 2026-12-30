@@ -1,0 +1,17 @@
+/* Extra colours the admin panel needs, for both themes. */
+:root {
+  --field: #22143c;
+  --on-field: #1d0620;
+  --danger: #ff8a8a;
+  --danger-rgb: 255, 138, 138;
+  --ok: #7ff0c4;
+  --ok-rgb: 127, 240, 196;
+}
+:root[data-theme="light"] {
+  --field: #ffffff;
+  --on-field: #ffffff;
+  --danger: #b3192e;
+  --danger-rgb: 179, 25, 46;
+  --ok: #0b6b4b;
+  --ok-rgb: 11, 107, 75;
+}

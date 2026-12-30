@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import { clearToken, issueToken } from "./auth";
 import { checkLogin } from "./githubApi";
+import ViceScene from "../Vice/ViceScene";
+import Character from "../Game/Character";
+import ThemeToggle from "../Theme/ThemeToggle";
+import { FiEye, FiEyeOff } from "react-icons/fi";
+import "./AdminTheme.css";
 import "./AdminLogin.css";
 
 function AdminLogin({ onLoginSuccess, onGoHome }) {
@@ -32,19 +37,18 @@ function AdminLogin({ onLoginSuccess, onGoHome }) {
   };
 
   return (
-    <div className="admin-login-container">
-      <div className="admin-grid-bg" />
-      <div className="admin-glow" />
+    // The scene looks for #hero to know that it may be shown at full brightness.
+    <div className="admin-login-container" id="hero">
+      <ViceScene />
+      <ThemeToggle className="admin-login-theme" />
 
       <div className="admin-login-box">
+        <div className="admin-login-art cast-stage">
+          <Character who="engineer" />
+        </div>
         <div className="admin-login-header">
-          <div className="admin-lock-icon">🔒</div>
-          <div className="admin-badge">
-            <span className="admin-badge-dot" />
-            Portfolio CMS
-          </div>
+          <p className="admin-login-place">The Safehouse</p>
           <h1 className="admin-login-title">Admin Panel</h1>
-          <p className="admin-login-subtitle">Restricted access</p>
         </div>
 
         <div className="admin-login-body">
@@ -69,17 +73,15 @@ function AdminLogin({ onLoginSuccess, onGoHome }) {
                   type="button"
                   className="admin-eye-btn"
                   onClick={() => setShowPassword((v) => !v)}
-                  aria-label="Toggle password visibility"
-                  tabIndex={-1}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? "🙈" : "👁"}
+                  {showPassword ? <FiEyeOff aria-hidden /> : <FiEye aria-hidden />}
                 </button>
               </div>
             </div>
 
             {error && (
-              <div className="admin-error-message" key={error}>
-                <span className="admin-error-icon">⚠</span>
+              <div className="admin-error-message" key={error} role="alert">
                 {error}
               </div>
             )}
@@ -100,21 +102,12 @@ function AdminLogin({ onLoginSuccess, onGoHome }) {
             </button>
           </form>
 
-          <div className="admin-divider">
-            <span className="admin-divider-line" />
-            <span className="admin-divider-text">or</span>
-            <span className="admin-divider-line" />
-          </div>
-
           <button type="button" className="admin-home-btn" onClick={onGoHome}>
-            ← Return to portfolio
+            Back to the portfolio
           </button>
         </div>
-
-        <div className="admin-login-footer">
-          <span>Secured · Portfolio CMS v2</span>
-        </div>
       </div>
+      <div className="admin-login-road" data-road />
     </div>
   );
 }

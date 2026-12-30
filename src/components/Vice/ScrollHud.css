@@ -49,3 +49,9 @@
   line-height: 1.2;
   text-align: right;
 }
+/* On phones it would sit on top of the text. */
+@media (max-width: 767px) {
+  .hud-speed {
+    display: none;
+  }
+}

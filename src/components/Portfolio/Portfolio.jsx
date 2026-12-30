@@ -5,6 +5,12 @@ import { ROUTE } from "../Vice/route";
 import Intro from "../Vice/Intro";
 import MissionPassed, { passMission } from "../Vice/MissionPassed";
 import ThemeToggle from "../Theme/ThemeToggle";
+import GameLayer, { playRun } from "../Game/GameLayer";
+import CharacterSwitch from "../Game/CharacterSwitch";
+import Flamingo from "../Game/Flamingo";
+import MissionBriefing from "../Game/MissionBriefing";
+import OfferBuilder from "../Game/OfferBuilder";
+import { unlock } from "../Game/progress";
 import "./Portfolio.css";
 import CategoryFilterDropdown from "../common/CategoryFilterDropdown";
 import {
@@ -28,6 +34,7 @@ import {
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
 
+const FIRST_PROJECTS = 9;
 const FILTERS = ["All", "AI", "LLM", "Agentic AI", "MLOps", "Backend"];
 
 const techGroups = [
@@ -238,6 +245,46 @@ const FALLBACK_PROJECTS = [
 const projectsDataUrl = `${import.meta.env.BASE_URL}data/projects.json`;
 const certsDataUrl = `${import.meta.env.BASE_URL}data/certs.json`;
 
+/** Types the phrases one by one. On its own, so a letter does not redraw the page. */
+function Typewriter({ still }) {
+  const [text, setText] = useState("");
+
+  useEffect(() => {
+    if (still) {
+      setText(typewriterStrings[0]);
+      return undefined;
+    }
+
+    let stringIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let timeoutId;
+
+    const tick = () => {
+      const current = typewriterStrings[stringIndex];
+      charIndex = deleting ? charIndex - 1 : charIndex + 1;
+      setText(current.slice(0, charIndex));
+
+      let delay = deleting ? 40 : 80;
+      if (!deleting && charIndex === current.length) {
+        deleting = true;
+        delay = 1800;
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        stringIndex = (stringIndex + 1) % typewriterStrings.length;
+        delay = 180;
+      }
+
+      timeoutId = window.setTimeout(tick, delay);
+    };
+
+    tick();
+    return () => window.clearTimeout(timeoutId);
+  }, [still]);
+
+  return <span>{text}</span>;
+}
+
 function Portfolio() {
   const pageRef = useRef(null);
   const [projects, setProjects] = useState([]);
@@ -245,11 +292,12 @@ function Portfolio() {
   const [selectedFilter, setSelectedFilter] = useState("All");
   const [selectedCertFilter, setSelectedCertFilter] = useState("All");
   const [selectedCertIssuer, setSelectedCertIssuer] = useState("All");
-  const [typewriterText, setTypewriterText] = useState("");
   const [activeSection, setActiveSection] = useState("hero");
   const [contributions, setContributions] = useState([]);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [live, setLive] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [briefing, setBriefing] = useState(null); // position in the filtered list
 
   // Start the opening once the loading screen is gone, so nobody misses it.
   useEffect(() => {
@@ -329,39 +377,6 @@ function Portfolio() {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setTypewriterText(typewriterStrings[0]);
-      return undefined;
-    }
-
-    let stringIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-    let timeoutId;
-
-    const tick = () => {
-      const current = typewriterStrings[stringIndex];
-      charIndex = deleting ? charIndex - 1 : charIndex + 1;
-      setTypewriterText(current.slice(0, charIndex));
-
-      let delay = deleting ? 40 : 80;
-      if (!deleting && charIndex === current.length) {
-        deleting = true;
-        delay = 1800;
-      } else if (deleting && charIndex === 0) {
-        deleting = false;
-        stringIndex = (stringIndex + 1) % typewriterStrings.length;
-        delay = 180;
-      }
-
-      timeoutId = window.setTimeout(tick, delay);
-    };
-
-    tick();
-    return () => window.clearTimeout(timeoutId);
-  }, [prefersReducedMotion]);
-
-  useEffect(() => {
     const root = pageRef.current;
     if (!root) return undefined;
 
@@ -414,6 +429,7 @@ function Portfolio() {
     selectedFilter,
     selectedCertFilter,
     selectedCertIssuer,
+    showAllProjects,
   ]);
   // [prefersReducedMotion, projects, certs, contributions, selectedFilter, selectedCertFilter]
 
@@ -442,6 +458,31 @@ function Portfolio() {
     () => filterItemsByCategory(projects, selectedFilter),
     [projects, selectedFilter],
   );
+
+  const shownProjects = showAllProjects
+    ? filteredProjects
+    : filteredProjects.slice(0, FIRST_PROJECTS);
+
+  const chooseProjectFilter = (filter) => {
+    setSelectedFilter(filter);
+    setShowAllProjects(false);
+  };
+
+  const openBriefing = (index) => {
+    setBriefing(index);
+    unlock("briefing");
+  };
+
+  // Cards lean towards the cursor.
+  const tiltCard = (event) => {
+    const card = event.target.closest?.(".project-card");
+    if (!card || event.pointerType === "touch" || prefersReducedMotion) return;
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    card.style.setProperty("--tilt-x", `${(-y * 9).toFixed(2)}deg`);
+    card.style.setProperty("--tilt-y", `${(x * 11).toFixed(2)}deg`);
+  };
 
   const certCategories = useMemo(() => getAvailableCategories(certs), [certs]);
   const certIssuers = useMemo(() => getPublicIssuers(certs), [certs]);
@@ -500,6 +541,18 @@ function Portfolio() {
       <Intro play={live} />
       <MissionPassed />
       <ScrollHud />
+      <GameLayer activeSection={activeSection} />
+      {briefing !== null && filteredProjects[briefing] ? (
+        <MissionBriefing
+          project={filteredProjects[briefing]}
+          position={briefing}
+          total={filteredProjects.length}
+          onMove={(step) =>
+            setBriefing((briefing + step + filteredProjects.length) % filteredProjects.length)
+          }
+          onClose={() => setBriefing(null)}
+        />
+      ) : null}
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -579,7 +632,7 @@ function Portfolio() {
                   </div>
                   <div className="hero-type" aria-live="polite">
                     <span className="accent">I build:</span>
-                    <span>{typewriterText}</span>
+                    <Typewriter still={prefersReducedMotion} />
                     <span className="sr-only">
                       AI agents and RAG systems, LLM workflows, conversational AI, cloud-native backends, MLOps tools
                     </span>
@@ -596,7 +649,10 @@ function Portfolio() {
                       href="/resume/Chirag_Dhunna.pdf"
                       className="btn"
                       download
-                      onClick={() => passMission("You got Chirag's resume")}
+                      onClick={() => {
+                        passMission("You got Chirag's resume");
+                        unlock("resume");
+                      }}
                     >
                       Download Resume
                     </a>
@@ -653,13 +709,18 @@ function Portfolio() {
                 </div>
               </div>
               <div className="hero-road" data-road>
-                <button
-                  type="button"
-                  className="nitro"
-                  onClick={() => window.dispatchEvent(new Event(NITRO_EVENT))}
-                >
-                  Hit the nitro
-                </button>
+                <div className="hero-play needs-scene">
+                  <button type="button" className="nitro is-main" onClick={playRun}>
+                    Play the Interview Run
+                  </button>
+                  <button
+                    type="button"
+                    className="nitro"
+                    onClick={() => window.dispatchEvent(new Event(NITRO_EVENT))}
+                  >
+                    Hit the nitro
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -681,6 +742,12 @@ function Portfolio() {
               about clean delivery, measurable results, and shipping work
               that scales without unnecessary complexity.
             </p>
+
+            <CharacterSwitch
+              countProjects={getProjectCount}
+              countCerts={(issuer) => countCerts(certs, { category: "All", issuer })}
+            />
+            <Flamingo id="about" at="72%" />
 
             {/* Two-column grid — quote left, experience right */}
             <div className="about-grid">
@@ -811,6 +878,7 @@ function Portfolio() {
               ))}
             </div>
 
+            <Flamingo id="stack" at="34%" />
             <div className="contrib-wrap" data-reveal>
               <div className="contrib-head">
                 <div>
@@ -865,8 +933,8 @@ function Portfolio() {
               Missions completed
             </h2>
             <p className="section-lead" data-reveal>
-              The project feed reads from the same CMS data file the public site
-              already uses, with an offline fallback.
+              Things I designed, built and shipped. Open any mission for the full
+              briefing, the code and a demo where there is one.
             </p>
 
             <div
@@ -881,7 +949,7 @@ function Portfolio() {
                     key={filter}
                     type="button"
                     className={`filter-pill ${active ? "active" : ""}`}
-                    onClick={() => setSelectedFilter(filter)}
+                    onClick={() => chooseProjectFilter(filter)}
                     aria-pressed={active}
                   >
                     <span>{filter}</span>
@@ -894,7 +962,7 @@ function Portfolio() {
               <CategoryFilterDropdown
                 categories={availableCategories}
                 selected={selectedFilter}
-                onSelect={setSelectedFilter}
+                onSelect={chooseProjectFilter}
                 getCount={getProjectCount}
                 isActive={
                   !categoryMatches(selectedFilter, "All") &&
@@ -906,7 +974,10 @@ function Portfolio() {
             </div>
 
             <p className="projects-meta" aria-live="polite">
-              Showing <strong>{filteredProjects.length}</strong>{" "}
+              Showing <strong>{shownProjects.length}</strong>
+              {shownProjects.length < filteredProjects.length
+                ? ` of ${filteredProjects.length}`
+                : ""}{" "}
               {filteredProjects.length === 1 ? "project" : "projects"}
               {!categoryMatches(selectedFilter, "All") ? (
                 <>
@@ -916,9 +987,9 @@ function Portfolio() {
               ) : null}
             </p>
 
-            <div className="projects-grid">
-              {filteredProjects.length > 0 ? (
-                filteredProjects.map((project, index) => (
+            <div className="projects-grid" onPointerMove={tiltCard}>
+              {shownProjects.length > 0 ? (
+                shownProjects.map((project, index) => (
                   <article
                     className="project-card reveal"
                     key={`${project.slug || project.name}-${index}`}
@@ -935,7 +1006,16 @@ function Portfolio() {
                       <div className="project-image empty-media">No image</div>
                     )}
                     <div className="card-body">
-                      <h3 className="card-title">{project.name}</h3>
+                      <h3 className="card-title">
+                        <button
+                          type="button"
+                          className="card-open"
+                          aria-haspopup="dialog"
+                          onClick={() => openBriefing(index)}
+                        >
+                          {project.name}
+                        </button>
+                      </h3>
                       <p className="card-description">
                         {project.description || ""}
                       </p>
@@ -977,6 +1057,16 @@ function Portfolio() {
                 </div>
               )}
             </div>
+            <Flamingo id="projects" at="88%" />
+            {shownProjects.length < filteredProjects.length ? (
+              <button
+                type="button"
+                className="btn projects-more"
+                onClick={() => setShowAllProjects(true)}
+              >
+                Show all {filteredProjects.length} missions
+              </button>
+            ) : null}
           </div>
         </section>
 
@@ -990,8 +1080,8 @@ function Portfolio() {
               Trophies unlocked
             </h2>
             <p className="section-lead" data-reveal>
-              This section is powered by the same cert JSON feed and degrades
-              gracefully when it is empty.
+              Certified on both AWS and Azure, from the fundamentals up to
+              professional and expert level.
             </p>
             {showCertFilterBar && (
               <>
@@ -1081,6 +1171,7 @@ function Portfolio() {
                 </p>
               </>
             )}
+            <Flamingo id="certs" at="6%" />
             <div className="cert-grid-wrap">
               {certs.length === 0 ? (
                 <div className="empty-state">No certifications yet.</div>
@@ -1161,9 +1252,12 @@ function Portfolio() {
               Reach me before they do
             </h2>
             <p className="section-lead contact-copy" data-reveal>
-              Feel free to connect. I keep the public site intentionally simple:
-              fast to scan, direct to contact, and easy to trust.
+              You made it to five stars. Pick what you need and the first email
+              writes itself, or find me on any of these.
             </p>
+
+            <OfferBuilder />
+            <Flamingo id="contact" at="min(460px, 80%)" />
 
             <div className="contact-list" data-reveal>
               {[

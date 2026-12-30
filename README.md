@@ -11,7 +11,7 @@
   <p>
     <a href="https://chiragdhunna.github.io"><img src="https://img.shields.io/badge/Live%20Site-chiragdhunna.github.io-9b5de5?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Site Badge" /></a>
     <a href="https://github.com/chiragdhunna/chiragdhunna.github.io/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/chiragdhunna/chiragdhunna.github.io/deploy.yml?branch=master&label=Deploy&style=for-the-badge&color=22c55e" alt="Deploy Workflow Status" /></a>
-    <a href="#-testing--quality"><img src="https://img.shields.io/badge/Tests-35%20passed-22c55e?style=for-the-badge&logo=node.js&logoColor=white" alt="Tests Passed Badge" /></a>
+    <a href="#-testing--quality"><img src="https://img.shields.io/badge/Tests-89%20passed-22c55e?style=for-the-badge&logo=node.js&logoColor=white" alt="Tests Passed Badge" /></a>
     <img src="https://img.shields.io/badge/React-18.2-61dafb?style=for-the-badge&logo=react&logoColor=black" alt="React 18.2" />
     <img src="https://img.shields.io/badge/Vite-6.2-646cff?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6.2" />
     <img src="https://img.shields.io/badge/Cloudflare-Workers-f38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
@@ -35,14 +35,15 @@ A modern, responsive personal developer portfolio engineered for speed and visua
 
 | Feature | Description |
 | :--- | :--- |
-| **🌌 Single-Page Experience** | Dark space aesthetic with dynamic particle starfield, typewriter role rotation, and interactive GitHub calendar. |
+| **🌴 Playable Portfolio** | The page is a sunset city drive drawn in WebGL, with pedestrians, flamingos, a banner plane and "The Interview Run", a driving game about collecting the tech stack. |
+| **🗺️ Game Layer** | Radar, pause-menu map with fast travel, four playable characters, a radio composed live with Web Audio, 15 trophies, hidden flamingos and cheat codes (`src/components/Game`). |
 | **📦 Git-as-a-Database** | Projects, certifications, and resumes persist directly in Git (`public/data/` and `public/assets/`), providing automatic versioning and audit trails. |
 | **🛡️ Edge Worker Proxy** | Production Cloudflare Worker proxies GitHub commits so zero tokens or secrets are exposed in the client browser. |
 | **🔍 Faceted Multi-Filters** | Category and issuer filters combine with AND logic, dynamic category discovery, and live count badges. |
 | **🏷️ Smart Issuer Combobox** | Built-in presets for 18 industry issuers, automatic alias collapsing (e.g. AWS, Azure, GCP), and custom issuer support. |
 | **🔐 Web Crypto JWT Auth** | Client-side HMAC-SHA256 token issuance via native browser crypto with 4-hour `sessionStorage` sessions. |
 | **🖼️ Client-Side Media Pipeline** | Automatic canvas downscaling for images (max 1200px at 85% JPEG) and drag-and-drop file ingestion with page-level drop protection. |
-| **⚡ 60-Second CI/CD** | Automated pipeline executes 35 validation tests and compiles the Vite production bundle upon push to `master`. |
+| **⚡ 60-Second CI/CD** | Automated pipeline executes 89 tests and compiles the Vite production bundle upon push to `master`. |
 
 ## 🛠️ Technology Stack
 
@@ -53,7 +54,7 @@ A modern, responsive personal developer portfolio engineered for speed and visua
 | **Documents & Media** | `react-pdf`, `pdfjs-dist`, `@react-pdf/renderer`, HTML5 Canvas Image Resizer |
 | **CMS & Edge** | Cloudflare Workers (TypeScript, Wrangler 3.80), Web Crypto API (`crypto.subtle` HMAC-SHA256) |
 | **CI/CD & Hosting** | GitHub Actions (Node 20 runner), GitHub Pages (`gh-pages` branch) |
-| **Testing** | Node.js native test runner (`node --test`), 35 comprehensive assertions |
+| **Testing** | Node.js native test runner (`node --test`), 89 tests |
 
 ## 🚀 Quick Start
 
